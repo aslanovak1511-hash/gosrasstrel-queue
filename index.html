@@ -38,7 +38,7 @@
     .step.done .step-num { background: #1f8a4c; }
     .sep { color: #3a5a8c; }
 
-    /* ПАНЕЛЬ ШАГА */
+    /* ПАНЕЛЬ */
     .panel {
       background: rgba(15,32,63,0.88);
       border: 1px solid rgba(255,255,255,0.12);
@@ -74,12 +74,8 @@
     .benefit-hint {
       background: rgba(31,138,76,0.14);
       border: 1px solid rgba(31,138,76,0.45);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 12px;
-      color: #baf5d0;
-      margin: -6px 0 12px;
-      display: none;
+      border-radius: 8px; padding: 8px 11px; font-size: 12px;
+      color: #baf5d0; margin: -6px 0 12px; display: none;
     }
     .benefit-hint.show { display: block; }
 
@@ -107,10 +103,9 @@
     .btn-primary:hover { transform: translateY(-2px); }
     .btn-secondary { background: #1d3c6e; color: #dce9ff; border: 1px solid rgba(255,255,255,0.15); }
     .btn-secondary:hover { background: #274e8c; }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     /* ============================================
-       ТАЛОН ГОСРАССТРЕЛ
+       ТАЛОН (ПЕРВЫЙ РЕФЕРЕНС)
        ============================================ */
     .ticket-stage { display: flex; justify-content: center; }
     .poster-bg {
@@ -183,6 +178,20 @@
     .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
     .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
     .info-item .value { font-size: 12.5px; font-weight: 800; color: #162540; line-height: 1.2; }
+    .official-row {
+      background: #e7edf7;
+      border: 1px solid #b7c8e0;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .official-row .o-label {
+      font-size: 9.5px; font-weight: 800; color: #52678a; text-transform: uppercase;
+    }
+    .official-row .o-value {
+      font-size: 12.5px; font-weight: 900; color: #102447;
+    }
     .notch {
       position: absolute; width: 22px; height: 22px; background: #0e2243; border-radius: 50%;
       top: 50%; transform: translateY(-50%); z-index: 5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
@@ -211,31 +220,6 @@
     }
     .footer-url { font-weight: 800; color: #142645; font-size: 10.5px; }
     .footer-disclaimer { text-align: right; color: #7c879b; font-size: 8.5px; line-height: 1.25; }
-
-    /* Строка льготы на талоне */
-    .benefit-row {
-      background: #e3f6ea;
-      border: 1px solid #a8dfb8;
-      border-radius: 6px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-      display: none;
-    }
-    .benefit-row.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .benefit-row .b-label {
-      font-size: 9.5px; font-weight: 800; color: #1f7a45; text-transform: uppercase;
-    }
-    .benefit-row .b-value {
-      font-size: 11.5px; font-weight: 900; color: #145d32; text-align: right;
-    }
-    .benefit-badge {
-      display: inline-block;
-      background: #1f8a4c; color: #fff;
-      font-size: 9px; font-weight: 900;
-      padding: 2px 6px; border-radius: 4px;
-      margin-left: 4px;
-      text-transform: uppercase;
-    }
   </style>
 </head>
 <body>
@@ -243,18 +227,62 @@
     <div class="stepper">
       <div class="step active" id="st-1"><span class="step-num" id="sn-1">1</span> Регистрация</div>
       <span class="sep">—</span>
-      <div class="step" id="st-2"><span class="step-num" id="sn-2">2</span> Выбор очереди</div>
+      <div class="step" id="st-2"><span class="step-num" id="sn-2">2</span> Очередь и льготы</div>
       <span class="sep">—</span>
       <div class="step" id="st-3"><span class="step-num" id="sn-3">3</span> Талон</div>
     </div>
 
-    <!-- ШАГ 1 -->
+    <!-- ШАГ 1: РЕГИСТРАЦИЯ -->
     <div class="panel active" id="panel-1">
       <h2>Шаг 1. Регистрация</h2>
       <div class="field">
-        <label>Имя заявителя</label>
-        <input type="text" id="inp-name" value="Владимир Путин" placeholder="Введите имя...">
+        <label>ФИО заявителя</label>
+        <input type="text" id="inp-name" value="Дилюк Рагнвиндр" placeholder="Введите ФИО...">
       </div>
+      <div class="row">
+        <div class="field">
+          <label>Дата рождения</label>
+          <input type="date" id="inp-birth" value="1995-04-30">
+        </div>
+        <div class="field">
+          <label>Телефон</label>
+          <input type="tel" id="inp-phone" value="+7 (900) 000-00-00" placeholder="+7 ...">
+        </div>
+      </div>
+      <div class="field">
+        <label>E-mail (опционально)</label>
+        <input type="email" id="inp-email" value="diluc@example.ru" placeholder="you@example.ru">
+      </div>
+      <div class="field">
+        <label>Город проживания (все города РФ)</label>
+        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
+        <select id="inp-city"></select>
+      </div>
+      <div class="field">
+        <label>Фото / Аватар</label>
+        <input type="file" id="inp-avatar" accept="image/*">
+      </div>
+      <div class="nav-row">
+        <span></span>
+        <button class="btn btn-primary" id="to-step-2">Далее →</button>
+      </div>
+    </div>
+
+    <!-- ШАГ 2: ОЧЕРЕДЬ И ЛЬГОТЫ -->
+    <div class="panel" id="panel-2">
+      <h2>Шаг 2. Место расстрела, очередь, льготы и время</h2>
+
+      <div class="field">
+        <label>Место расстрела</label>
+        <select id="inp-place">
+          <option>Центр записи №2 · Южный район</option>
+          <option>Центр записи №1 · Центральный район</option>
+          <option>Центр записи №3 · Северный район</option>
+          <option>Центр записи №7 · Западный район</option>
+          <option>Центр записи №12 · Восточный район</option>
+        </select>
+      </div>
+
       <div class="field">
         <label>Услуга</label>
         <select id="inp-service">
@@ -266,46 +294,30 @@
           <option>Жалоба на окно №2</option>
         </select>
       </div>
-      <div class="field">
-        <label>Город (все города РФ, с поиском)</label>
-        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
-        <select id="inp-city"></select>
+
+      <div class="row">
+        <div class="field">
+          <label>Дата приёма</label>
+          <input type="date" id="inp-date" value="2027-01-01" min="2027-01-01">
+        </div>
+        <div class="field">
+          <label>Время (МСК)</label>
+          <input type="time" id="inp-time" value="06:07">
+        </div>
       </div>
+
       <div class="field">
-        <label>Регион</label>
-        <select id="inp-region">
-          <option>Новосибирская область</option>
-          <option>Москва</option>
-          <option>Санкт-Петербург</option>
-          <option>Республика Татарстан</option>
-          <option>Свердловская область</option>
-          <option>Краснодарский край</option>
-          <option>Ростовская область</option>
-          <option>Республика Башкортостан</option>
-          <option>Красноярский край</option>
-          <option>Пермский край</option>
+        <label>Категория</label>
+        <select id="inp-category">
+          <option>Фанат Шамана</option>
+          <option>Жертва ЕГЭ</option>
+          <option>Очередник со стажем</option>
+          <option>Свидетель бурмалды</option>
+          <option>Оператор хлопушки</option>
+          <option>Специалист по ГОССОСУ</option>
         </select>
       </div>
-      <div class="field">
-        <label>Район</label>
-        <select id="inp-district">
-          <option>Южный район обслуживания</option>
-          <option>Центральный район обслуживания</option>
-          <option>Северный район обслуживания</option>
-          <option>Западный район обслуживания</option>
-          <option>Восточный район обслуживания</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Центр записи</label>
-        <select id="inp-center">
-          <option>Центр записи №2</option>
-          <option>Центр записи №1</option>
-          <option>Центр записи №3</option>
-          <option>Центр записи №7</option>
-          <option>Центр записи №12</option>
-        </select>
-      </div>
+
       <div class="field">
         <label>Льгота в очереди</label>
         <select id="inp-benefit">
@@ -326,40 +338,7 @@
         </select>
         <div class="benefit-hint" id="benefit-hint"></div>
       </div>
-      <div class="field">
-        <label>Фото / Аватар</label>
-        <input type="file" id="inp-avatar" accept="image/*">
-      </div>
-      <div class="nav-row">
-        <span></span>
-        <button class="btn btn-primary" id="to-step-2">Далее →</button>
-      </div>
-    </div>
 
-    <!-- ШАГ 2 -->
-    <div class="panel" id="panel-2">
-      <h2>Шаг 2. Выбор очереди</h2>
-      <div class="row">
-        <div class="field">
-          <label>Дата приёма</label>
-          <input type="date" id="inp-date" value="2027-01-01">
-        </div>
-        <div class="field">
-          <label>Время (МСК)</label>
-          <input type="time" id="inp-time" value="15:30">
-        </div>
-      </div>
-      <div class="field">
-        <label>Категория</label>
-        <select id="inp-category">
-          <option>Фанат Шамана</option>
-          <option>Жертва ЕГЭ</option>
-          <option>Очередник со стажем</option>
-          <option>Свидетель бурмалды</option>
-          <option>Оператор хлопушки</option>
-          <option>Специалист по ГОССОСУ</option>
-        </select>
-      </div>
       <div class="field">
         <label>Окно</label>
         <select id="inp-window">
@@ -383,7 +362,7 @@
       </div>
     </div>
 
-    <!-- ШАГ 3 -->
+    <!-- ШАГ 3: ТАЛОН -->
     <div class="panel" id="panel-3">
       <h2>Шаг 3. Ваш талон готов</h2>
       <div class="ticket-stage">
@@ -422,7 +401,7 @@
             <div class="ticket-body">
               <div class="sub-labels"><span>ЭЛЕКТРОННЫЙ ТАЛОН</span><span>ОКНО</span></div>
               <div class="number-row">
-                <div class="ticket-code" id="out-code">С-0027</div>
+                <div class="ticket-code" id="out-code">С-0067</div>
                 <div class="ticket-window" id="out-window">24</div>
               </div>
               <div class="lucky-star" id="out-lucky">★ СЧАСТЛИВЫЙ НОМЕР</div>
@@ -435,16 +414,17 @@
                   <div class="stamp" id="out-stamp">ЗАПИСАН<small>В ОЧЕРЕДЬ</small></div>
                 </div>
                 <div class="applicant-info">
-                  <div class="info-item"><div class="label">ЗАЯВИТЕЛЬ</div><div class="value" id="out-name">Владимир Путин, Новосибирск</div></div>
+                  <div class="info-item"><div class="label">ЗАЯВИТЕЛЬ</div><div class="value" id="out-name">Дилюк, Казань</div></div>
                   <div class="info-item"><div class="label">КАТЕГОРИЯ</div><div class="value" id="out-category">Фанат Шамана</div></div>
-                  <div class="info-item"><div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div><div class="value" id="out-reason">Запись на расстрел</div></div>
-                  <div class="info-item"><div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div><div class="value" id="out-date">1 января 2027, 15:30 МСК</div></div>
+                  <div class="info-item"><div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div><div class="value" id="out-reason">Какая-то бурмалда</div></div>
+                  <div class="info-item"><div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div><div class="value" id="out-date">1 января 2027, 06:07 МСК</div></div>
                 </div>
               </div>
 
-              <div class="benefit-row" id="out-benefit-row">
-                <div class="b-label">ЛЬГОТА / ПРИОРИТЕТ</div>
-                <div class="b-value" id="out-benefit">—</div>
+              <!-- Жёстко зашитая строка для всех пользователей -->
+              <div class="official-row">
+                <div class="o-label">ЗАЯВИТЕЛЬ (ОФИЦИАЛЬНО)</div>
+                <div class="o-value" id="out-official">В.В. Путин</div>
               </div>
 
               <div class="dashed-line"></div>
@@ -531,20 +511,20 @@
     // ЛЬГОТЫ
     // ======================================================
     const BENEFITS = {
-      none:            { label: 'Без льготы',                       factor: 1.0,  priority: '' },
-      orphan:          { label: 'Сирота / оставшийся без попечения родителей', factor: 0.35, priority: 'Приоритет 1-й линии' },
-      disabled1:       { label: 'Инвалид I группы',                  factor: 0.20, priority: 'Вне очереди' },
-      disabled2:       { label: 'Инвалид II группы',                 factor: 0.35, priority: 'Приоритет 1-й линии' },
-      disabled3:       { label: 'Инвалид III группы',                factor: 0.60, priority: 'Приоритет 2-й линии' },
-      child_disabled:  { label: 'Ребёнок-инвалид',                   factor: 0.15, priority: 'Вне очереди' },
-      svo_child:       { label: 'Ребёнок участника СВО',             factor: 0.20, priority: 'Вне очереди' },
-      svo_veteran:     { label: 'Ветеран / участник СВО',            factor: 0.25, priority: 'Вне очереди' },
-      veteran:         { label: 'Ветеран боевых действий',           factor: 0.30, priority: 'Приоритет 1-й линии' },
-      large_family:    { label: 'Многодетная семья',                 factor: 0.50, priority: 'Приоритет 2-й линии' },
-      pensioner:       { label: 'Пенсионер',                         factor: 0.75, priority: 'Льготное обслуживание' },
-      chernobyl:       { label: 'Чернобылец / пострадавший от радиации', factor: 0.25, priority: 'Вне очереди' },
-      donor:           { label: 'Почётный донор',                    factor: 0.55, priority: 'Приоритет 2-й линии' },
-      other:           { label: 'Иная льготная категория',           factor: 0.65, priority: 'Льготное обслуживание' }
+      none:           { label: 'Без льготы',                      factor: 1.0,  priority: '' },
+      orphan:         { label: 'Сирота / оставшийся без попечения родителей', factor: 0.35, priority: 'Приоритет 1-й линии' },
+      disabled1:      { label: 'Инвалид I группы',                factor: 0.20, priority: 'Вне очереди' },
+      disabled2:      { label: 'Инвалид II группы',               factor: 0.35, priority: 'Приоритет 1-й линии' },
+      disabled3:      { label: 'Инвалид III группы',              factor: 0.60, priority: 'Приоритет 2-й линии' },
+      child_disabled: { label: 'Ребёнок-инвалид',                 factor: 0.15, priority: 'Вне очереди' },
+      svo_child:      { label: 'Ребёнок участника СВО',           factor: 0.20, priority: 'Вне очереди' },
+      svo_veteran:    { label: 'Ветеран / участник СВО',          factor: 0.25, priority: 'Вне очереди' },
+      veteran:        { label: 'Ветеран боевых действий',         factor: 0.30, priority: 'Приоритет 1-й линии' },
+      large_family:   { label: 'Многодетная семья',               factor: 0.50, priority: 'Приоритет 2-й линии' },
+      pensioner:      { label: 'Пенсионер',                       factor: 0.75, priority: 'Льготное обслуживание' },
+      chernobyl:      { label: 'Чернобылец / пострадавший от радиации', factor: 0.25, priority: 'Вне очереди' },
+      donor:          { label: 'Почётный донор',                  factor: 0.55, priority: 'Приоритет 2-й линии' },
+      other:          { label: 'Иная льготная категория',         factor: 0.65, priority: 'Льготное обслуживание' }
     };
 
     // ======================================================
@@ -569,45 +549,37 @@
       "Тольятти": 11000, "Ижевск": 10500
     };
 
-    function calculateQueue(city, category, dateStr, timeStr, windowNum, benefitKey) {
+    // Расчёт очереди: база зависит от даты/времени.
+    // Чем ближе к 01.01.2027 00:00 — тем меньше людей впереди.
+    function calculateQueue(city, dateStr, timeStr, windowNum, benefitKey) {
       const cityHash = hashString(city);
-      const catHash = hashString(category);
       const winHash = hashString(String(windowNum));
       const benefit = BENEFITS[benefitKey] || BENEFITS.none;
 
+      // Базовая вместимость города
       let base = CITY_WEIGHTS[city] || (1200 + (cityHash % 15000));
 
-      let dateFactor = 1;
-      if (dateStr) {
-        const d = new Date(dateStr);
-        const year = d.getFullYear();
-        dateFactor = 0.7 + (year - 2024) * 0.18;
-        if (dateFactor < 0.5) dateFactor = 0.5;
-      }
+      // Расчёт минут от старта 01.01.2027 00:00
+      const start = new Date('2027-01-01T00:00:00');
+      let target = new Date((dateStr || '2027-01-01') + 'T' + (timeStr || '00:00') + ':00');
+      if (isNaN(target)) target = start;
 
-      let timeFactor = 1;
-      if (timeStr) {
-        const [hh, mm] = timeStr.split(':').map(Number);
-        const totalMin = hh * 60 + (mm || 0);
-        if (totalMin >= 480 && totalMin <= 780) timeFactor = 1.25;
-        else if (totalMin < 480) timeFactor = 0.75;
-        else timeFactor = 1.05;
-      }
+      const diffMinutes = Math.max(0, Math.floor((target - start) / 60000));
+      // 0 минут -> почти 0 людей (самые первые)
+      // Каждые 10 минут добавляют пропорционально городу
+      const flowPerMinute = Math.max(0.6, base / 1440); // за сутки проходит base
+      let ahead = Math.round(diffMinutes * flowPerMinute);
 
-      const catFactor = 1 + ((catHash % 35) / 100);
-      const winFactor = 1 + ((winHash % 20) / 100);
+      // Окно немного влияет
+      ahead = Math.round(ahead * (1 + ((winHash % 15) / 100)));
 
-      let ahead = Math.round(base * dateFactor * timeFactor * catFactor * winFactor);
-      // Применяем льготу
-      ahead = Math.max(0, Math.round(ahead * benefit.factor));
-      // Для льготных категорий с очень сильной льготой оставляем минимум 0-2
+      // Льгота
+      ahead = Math.round(ahead * benefit.factor);
       if (benefitKey !== 'none' && benefit.factor <= 0.35) {
         ahead = Math.min(ahead, Math.max(1, Math.round(ahead)));
       }
 
-      const waitHours = ahead === 0
-        ? 0
-        : Math.max(1, Math.round((ahead / 850 + (winHash % 6)) * Math.max(benefit.factor, 0.15)));
+      const waitHours = ahead <= 0 ? 0 : Math.max(1, Math.round((ahead / Math.max(1, base / 24)) + (winHash % 3)));
 
       return { ahead, waitHours, benefit };
     }
@@ -622,9 +594,9 @@
     ];
 
     function formatRussianDate(dateStr, timeStr) {
-      if (!dateStr) return '1 января 2027, 06:07 МСК';
+      if (!dateStr) return '1 января 2027, 00:00 МСК';
       const [y, m, d] = dateStr.split('-').map(Number);
-      return `${d} ${MONTHS_RU[m - 1]} ${y}, ${timeStr || '06:07'} МСК`;
+      return `${d} ${MONTHS_RU[m - 1]} ${y}, ${timeStr || '00:00'} МСК`;
     }
 
     const $ = (id) => document.getElementById(id);
@@ -669,10 +641,10 @@
         const opt = document.createElement('option');
         opt.value = city;
         opt.textContent = city;
-        if (city === 'Новосибирск') opt.selected = true;
+        if (city === 'Казань') opt.selected = true;
         citySelect.appendChild(opt);
       });
-      if (!list.includes('Новосибирск') && list.length > 0) citySelect.selectedIndex = 0;
+      if (!list.includes('Казань') && list.length > 0) citySelect.selectedIndex = 0;
     }
     citySearch.addEventListener('input', () => populateCities(citySearch.value));
 
@@ -681,7 +653,7 @@
     // ======================================================
     function updateAll() {
       const name = $('inp-name').value.trim() || 'Безымянный';
-      const city = $('inp-city').value || 'Новосибирск';
+      const city = $('inp-city').value || 'Казань';
       const service = $('inp-service').value;
       const category = $('inp-category').value;
       const dateStr = $('inp-date').value;
@@ -690,15 +662,13 @@
       const benefitKey = $('inp-benefit').value;
       const benefit = BENEFITS[benefitKey] || BENEFITS.none;
 
-      const { ahead, waitHours } = calculateQueue(city, category, dateStr, timeStr, windowNum, benefitKey);
+      const { ahead, waitHours } = calculateQueue(city, dateStr, timeStr, windowNum, benefitKey);
       const code = generateTicketCode(city, dateStr, timeStr);
       const checkCode = generateCheckCode(city, code);
 
-      // Номер и окно
       $('out-code').textContent = code;
       $('out-window').textContent = windowNum;
 
-      // Счастливый номер
       const digits = code.replace(/\D/g, '');
       const sum = digits.split('').reduce((a, b) => a + Number(b), 0);
       const luckyEl = $('out-lucky');
@@ -709,7 +679,6 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      // Инфо
       $('out-name').textContent = `${name}, ${city}`;
       $('out-category').textContent = category;
       $('out-reason').textContent = service;
@@ -717,16 +686,10 @@
       $('out-ahead').textContent = `${formatNumber(ahead)} чел.`;
       $('out-wait').textContent = waitHours === 0 ? 'без ожидания' : `${waitHours} ${pluralHours(waitHours)}`;
 
-      // Льгота на талоне
-      const benefitRow = $('out-benefit-row');
-      if (benefitKey !== 'none') {
-        benefitRow.classList.add('show');
-        $('out-benefit').innerHTML = `${benefit.label} <span class="benefit-badge">${benefit.priority}</span>`;
-      } else {
-        benefitRow.classList.remove('show');
-      }
+      // Жёстко зашитая строка
+      $('out-official').textContent = 'В.В. Путин';
 
-      // Подсказка под селектом льготы
+      // Подсказка льготы
       const hint = $('benefit-hint');
       if (benefitKey !== 'none') {
         const savedPct = Math.round((1 - benefit.factor) * 100);
@@ -736,7 +699,7 @@
         hint.classList.remove('show');
       }
 
-      // Превью расчёта на шаге 2
+      // Превью
       const qInfo = $('queue-info');
       if (benefitKey !== 'none') {
         qInfo.innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b> <span class="benefit-tag">${benefit.priority}</span>`;
@@ -749,7 +712,6 @@
       generateQR(code + checkCode);
     }
 
-    // Штрихкод и QR
     function generateBarcode(seedStr) {
       const svg = $('out-barcode');
       let seed = hashString(seedStr) || 12345;
@@ -800,7 +762,6 @@
       qrBox.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" shape-rendering="crispEdges">${cells}</svg>`;
     }
 
-    // Аватар
     $('inp-avatar').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -809,14 +770,15 @@
       reader.readAsDataURL(file);
     });
 
-    // Слушатели полей
-    ['inp-name','inp-city','inp-service','inp-category','inp-date','inp-time','inp-window','inp-benefit'].forEach(id => {
-      $(id).addEventListener('input', updateAll);
-      $(id).addEventListener('change', updateAll);
+    ['inp-name','inp-city','inp-service','inp-category','inp-date','inp-time','inp-window','inp-benefit','inp-birth','inp-phone','inp-email','inp-place'].forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', updateAll);
+      el.addEventListener('change', updateAll);
     });
 
     // ======================================================
-    // ПЕРЕХОДЫ ПО ШАГАМ
+    // ШАГИ
     // ======================================================
     function setStep(n) {
       [1,2,3].forEach(i => {
@@ -835,7 +797,6 @@
     $('to-step-3').addEventListener('click', () => { updateAll(); setStep(3); });
     $('back-to-2').addEventListener('click', () => setStep(2));
 
-    // Скачивание
     $('btn-download').addEventListener('click', async () => {
       const btn = $('btn-download');
       const area = $('capture-area');
@@ -855,7 +816,6 @@
       }
     });
 
-    // Инициализация
     populateCities();
     updateAll();
   </script>
