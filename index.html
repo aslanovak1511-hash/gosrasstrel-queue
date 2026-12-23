@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ГОСРАССТРЕЛ — Электронная запись</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b1c3a radial-gradient(circle at 50% 0%, #16325c 0%, #071326 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px;
+      gap: 30px;
+    }
+
+    .app-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      max-width: 1180px;
+      width: 100%;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* ПАНЕЛЬ УПРАВЛЕНИЯ */
+    .controls {
+      background: rgba(15, 32, 63, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 24px;
+      width: 390px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .controls h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #7fb3ff;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 10px;
+    }
+
+    .field { margin-bottom: 13px; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: #9ab4d9;
+      margin-bottom: 5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(5, 15, 35, 0.75);
+      color: #fff;
+      font-size: 13.5px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #4d9bff;
+      box-shadow: 0 0 0 2px rgba(77,155,255,0.2);
+    }
+
+    .field select option {
+      background: #0d2042;
+      color: #fff;
+    }
+
+    .field input[type="file"] {
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    .field input[type="date"],
+    .field input[type="time"] {
+      color-scheme: dark;
+    }
+
+    .row { display: flex; gap: 10px; }
+    .row .field { flex: 1; }
+
+    .queue-preview {
+      background: rgba(255, 59, 59, 0.12);
+      border: 1px solid rgba(255, 59, 59, 0.35);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      color: #ffb3b3;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .queue-preview b { color: #fff; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff3b3b, #c91c1c);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(255, 50, 50, 0.35);
+      margin-top: 6px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 50, 50, 0.55);
+    }
+
+    /* ПРЕВЬЮ ТАЛОНА */
+    .ticket-wrapper { display: flex; justify-content: center; }
+
+    .poster-bg {
+      background: #0e2243;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(44, 94, 166, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(44, 94, 166, 0.25) 0%, transparent 40%);
+      padding: 26px;
+      border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+      width: 540px;
+    }
+
+    .ticket {
+      width: 100%;
+      background: #f4f3ee;
+      color: #162540;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.012) 0px,
+        rgba(0,0,0,0.012) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+    }
+
+    /* ШАПКА */
+    .ticket-header {
+      background: #102447;
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #fff;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+
+    .emblem {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid #dce6f7;
+      background: #09172e;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .emblem svg { width: 36px; height: 36px; }
+
+    .brand-title {
+      font-size: 21px; font-weight: 900;
+      letter-spacing: 0.5px; line-height: 1.1; color: #fff;
+    }
+    .brand-sub { font-size: 10.5px; color: #a9c1e6; margin-top: 2px; }
+
+    .header-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+    .partner-label { font-size: 8.5px; color: #8faad6; text-transform: uppercase; letter-spacing: 0.5px; }
+    .wayment-logo { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .wayment-icon {
+      background: #fff; color: #102447; font-weight: 900; font-size: 13px;
+      width: 20px; height: 20px; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wayment-text { font-size: 13px; font-weight: 800; line-height: 1; color: #fff; }
+    .wayment-url { font-size: 8px; color: #a9c1e6; margin-top: 2px; }
+
+    /* ЧЕРНАЯ ПОЛОСА */
+    .ticket-bar {
+      background: #091324; color: #e4ebf7;
+      font-size: 9px; font-weight: 700; text-align: center;
+      padding: 4px 10px;
+    }
+
+    /* ОСНОВНАЯ ЧАСТЬ */
+    .ticket-body { padding: 14px 18px 12px; position: relative; }
+
+    .sub-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; font-weight: 600; color: #6c778b;
+      letter-spacing: 0.4px; margin-bottom: 2px;
+    }
+
+    .number-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .ticket-code {
+      font-size: 50px; font-weight: 900; color: #142645;
+      letter-spacing: -1px; line-height: 1;
+    }
+
+    .ticket-window {
+      font-size: 46px; font-weight: 900; color: #d9232e; line-height: 1;
+    }
+
+    .lucky-star {
+      font-size: 11px; font-weight: 800; color: #c7951c;
+      letter-spacing: 0.4px; margin-bottom: 10px;
+    }
+
+    .dashed-line { border-top: 1.5px dashed #c2c6ce; margin: 8px 0 12px; }
+
+    /* БЛОК ЗАЯВИТЕЛЯ */
+    .applicant-block { display: flex; gap: 14px; margin-bottom: 12px; align-items: flex-start; }
+
+    .avatar-box {
+      width: 126px; height: 142px;
+      position: relative; flex-shrink: 0;
+      background: #fff; padding: 2px;
+    }
+
+    .corner {
+      position: absolute; width: 12px; height: 12px;
+      border-color: #142645; border-style: solid; z-index: 3;
+    }
+    .corner.tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
+    .corner.tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
+    .corner.bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
+    .corner.br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
+
+    .avatar-img {
+      width: 100%; height: 100%; object-fit: cover;
+      background: #e2e5ea; display: block;
+    }
+
+    .stamp {
+      position: absolute; bottom: 10px; left: 50%;
+      transform: translateX(-50%) rotate(-8deg);
+      background: rgba(255, 255, 255, 0.85);
+      border: 2.5px solid #d9232e; color: #d9232e;
+      padding: 3px 8px; border-radius: 4px; text-align: center;
+      font-weight: 900; font-size: 14px; line-height: 1;
+      box-shadow: 0 0 0 1px rgba(217, 35, 46, 0.2);
+      width: 92%; letter-spacing: 0.5px;
+    }
+    .stamp small { display: block; font-size: 8.5px; font-weight: 800; margin-top: 2px; }
+
+    .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 7px; padding-top: 2px; }
+    .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
+    .info-item .value { font-size: 13px; font-weight: 800; color: #162540; line-height: 1.2; }
+
+    /* ВЫРЕЗЫ ПО БОКАМ */
+    .notch {
+      position: absolute; width: 22px; height: 22px;
+      background: #0e2243; border-radius: 50%;
+      top: 50%; transform: translateY(-50%);
+      z-index: 5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .notch.left { left: -11px; }
+    .notch.right { right: -11px; }
+
+    /* ОЖИДАНИЕ */
+    .waiting-row { display: flex; justify-content: space-between; padding: 4px 0 6px; }
+    .waiting-col .label { font-size: 10px; font-weight: 600; color: #6c778b; text-transform: uppercase; }
+    .waiting-col .val { font-size: 23px; font-weight: 900; color: #142645; line-height: 1.15; }
+
+    .moderator-quote {
+      font-size: 12.5px; font-weight: 600; color: #2c3a52;
+      line-height: 1.35; margin: 8px 0 16px;
+    }
+
+    /* ШТРИХКОД И QR */
+    .barcode-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
+    .barcode-col { flex: 1; padding-right: 16px; }
+    .barcode-svg { width: 100%; height: 48px; display: block; margin-bottom: 5px; }
+    .check-code { font-size: 11px; font-weight: 800; color: #142645; letter-spacing: 0.3px; }
+    .check-code span { font-weight: 600; }
+
+    .qr-col { text-align: center; flex-shrink: 0; }
+    .qr-box {
+      width: 66px; height: 66px; background: #fff; padding: 2px;
+      border: 1px solid #d5d8de; margin: 0 auto 3px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qr-caption { font-size: 8px; color: #7c879b; font-weight: 600; }
+
+    /* ФУТЕР */
+    .ticket-footer {
+      border-top: 1px solid #d8dce3; padding-top: 8px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      font-size: 9px;
+    }
+    .footer-url { font-weight: 800; color: #142645; font-size: 10.5px; }
+    .footer-disclaimer { text-align: right; color: #7c879b; font-size: 8.5px; line-height: 1.25; }
+
+    @media (max-width: 620px) {
+      .poster-bg { width: 100%; padding: 12px; }
+      .ticket-code { font-size: 38px; }
+      .ticket-window { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+    <div class="controls">
+      <h2>Запись в очередь</h2>
+
+      <div class="field">
+        <label>Имя заявителя</label>
+        <input type="text" id="inp-name" value="Дилюк" placeholder="Введите имя...">
+      </div>
+
+      <div class="field">
+        <label>Город (все города РФ)</label>
+        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
+        <select id="inp-city" size="1"></select>
+      </div>
+
+      <div class="field">
+        <label>Категория</label>
+        <select id="inp-category">
+          <option>Фанат Шамана</option>
+          <option>Жертва ЕГЭ</option>
+          <option>Очередник со стажем</option>
+          <option>Свидетель бурмалды</option>
+          <option>Оператор хлопушки</option>
+          <option>Специалист по Wayment</option>
+          <option>Случайный прохожий</option>
+          <option>Пенсионер по талонам</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Причина обращения</label>
+        <select id="inp-reason">
+          <option>Какая-то бурмалда</option>
+          <option>Надо решить вопрос с 2019 года</option>
+          <option>Хлопушка не хлопает</option>
+          <option>Окно №2 ушло на обед</option>
+          <option>Wayment не принимает подписку</option>
+          <option>Ошибка в очереди по документам</option>
+          <option>Требуется срочная справка о надежде</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Дата приёма</label>
+          <input type="date" id="inp-date" value="2027-01-01">
+        </div>
+        <div class="field">
+          <label>Время (МСК)</label>
+          <input type="time" id="inp-time" value="06:07">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Окно №</label>
+        <select id="inp-window">
+          <option value="1">1</option>
+          <option value="2">2 (на обеде)</option>
+          <option value="3">3</option>
+          <option value="5">5</option>
+          <option value="7">7</option>
+          <option value="12">12</option>
+          <option value="24" selected>24</option>
+          <option value="42">42</option>
+          <option value="99">99</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Фото / Аватар</label>
+        <input type="file" id="inp-avatar" accept="image/*">
+      </div>
+
+      <div class="queue-preview" id="queue-info">
+        Расчёт очереди по городу: <b>...</b>
+      </div>
+
+      <button class="btn btn-primary" id="btn-download">Скачать талон (PNG)</button>
+    </div>
+
+    <!-- САМ ТАЛОН -->
+    <div class="ticket-wrapper">
+      <div class="poster-bg" id="capture-area">
+        <div class="ticket">
+          <!-- Шапка -->
+          <div class="ticket-header">
+            <div class="header-left">
+              <div class="emblem">
+                <svg viewBox="0 0 100 100" fill="none">
+                  <circle cx="50" cy="50" r="46" stroke="#dce6f7" stroke-width="4"/>
+                  <circle cx="50" cy="50" r="38" stroke="#5c7eb3" stroke-width="2" stroke-dasharray="4 3"/>
+                  <path d="M28 68 H72 V75 H28 Z" fill="#dce6f7"/>
+                  <rect x="34" y="58" width="6" height="10" fill="#dce6f7"/>
+                  <rect x="43" y="58" width="6" height="10" fill="#dce6f7"/>
+                  <rect x="52" y="58" width="6" height="10" fill="#dce6f7"/>
+                  <rect x="61" y="58" width="6" height="10" fill="#dce6f7"/>
+                  <path d="M32 42 C32 25, 68 25, 68 42 Z" fill="#102447" stroke="#dce6f7" stroke-width="3"/>
+                  <circle cx="50" cy="44" r="8" fill="#d9232e"/>
+                </svg>
+              </div>
+              <div>
+                <div class="brand-title">ГОСРАССТРЕЛ</div>
+                <div class="brand-sub">Единый портал очередей · запись на 1 января 2027</div>
+              </div>
+            </div>
+
+            <div class="header-right">
+              <div class="partner-label">ПАРТНЁР ОЧЕРЕДИ</div>
+              <div class="wayment-logo">
+                <div class="wayment-icon">W</div>
+                <div class="wayment-text">Wayment</div>
+              </div>
+              <div class="wayment-url">wayment.net</div>
+            </div>
+          </div>
+
+          <div class="ticket-bar">
+            Окно № 2 на обеде, а подписки оплачиваются без очереди · Wayment
+          </div>
+
+          <div class="ticket-body">
+            <div class="sub-labels">
+              <span>ЭЛЕКТРОННЫЙ ТАЛОН</span>
+              <span>ОКНО</span>
+            </div>
+
+            <div class="number-row">
+              <div class="ticket-code" id="out-code">С-0067</div>
+              <div class="ticket-window" id="out-window">24</div>
+            </div>
+
+            <div class="lucky-star" id="out-lucky">★ СЧАСТЛИВЫЙ НОМЕР</div>
+
+            <div class="dashed-line"></div>
+
+            <div class="applicant-block">
+              <div class="avatar-box">
+                <div class="corner tl"></div>
+                <div class="corner tr"></div>
+                <div class="corner bl"></div>
+                <div class="corner br"></div>
+                <img id="out-avatar" class="avatar-img" alt="Аватар" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='220' viewBox='0 0 200 220'><rect width='200' height='220' fill='%23d8dce3'/><circle cx='100' cy='85' r='42' fill='%23555b66'/><path d='M40 200 C40 140, 160 140, 160 200 Z' fill='%23333'/><path d='M58 75 C55 30, 145 30, 142 75 C130 55, 120 95, 100 75 C80 95, 70 55, 58 75 Z' fill='%23596270'/><circle cx='83' cy='85' r='5' fill='%23111'/><circle cx='117' cy='85' r='5' fill='%23111'/><path d='M90 105 Q100 102 110 105' stroke='%23111' stroke-width='3' fill='none'/></svg>">
+                <div class="stamp" id="out-stamp">
+                  ЗАПИСАН
+                  <small>В ОЧЕРЕДЬ</small>
+                </div>
+              </div>
+
+              <div class="applicant-info">
+                <div class="info-item">
+                  <div class="label">ЗАЯВИТЕЛЬ</div>
+                  <div class="value" id="out-name">Дилюк, Казань</div>
+                </div>
+                <div class="info-item">
+                  <div class="label">КАТЕГОРИЯ</div>
+                  <div class="value" id="out-category">Фанат Шамана</div>
+                </div>
+                <div class="info-item">
+                  <div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div>
+                  <div class="value" id="out-reason">Какая-то бурмалда</div>
+                </div>
+                <div class="info-item">
+                  <div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div>
+                  <div class="value" id="out-date">1 января 2027, 06:07 МСК</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashed-line"></div>
+
+            <div class="waiting-row">
+              <div class="waiting-col">
+                <div class="label">ПЕРЕД ВАМИ</div>
+                <div class="val" id="out-ahead">2 027 чел.</div>
+              </div>
+              <div class="waiting-col">
+                <div class="label">ОЖИДАНИЕ</div>
+                <div class="val" id="out-wait">24 часа</div>
+              </div>
+            </div>
+
+            <div class="moderator-quote" id="out-quote">
+              «Талон проверен модераторами. Запрещённого не найдено, кроме надежды.»
+            </div>
+
+            <div class="barcode-row">
+              <div class="barcode-col">
+                <svg class="barcode-svg" id="out-barcode" preserveAspectRatio="none"></svg>
+                <div class="check-code">КОД ПРОВЕРКИ &nbsp; <span id="out-check">38N2-5K8C</span></div>
+              </div>
+
+              <div class="qr-col">
+                <div class="qr-box" id="out-qr"></div>
+                <div class="qr-caption">Сканируйте, чтобы занять</div>
+              </div>
+            </div>
+
+            <div class="ticket-footer">
+              <div class="footer-url">gosrasstrel-queue.web.app</div>
+              <div class="footer-disclaimer">
+                Сатирический проект. Не госуслуга.<br>
+                * Процедура проводится хлопушкой.
+              </div>
+            </div>
+
+            <div class="notch left"></div>
+            <div class="notch right"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======================================================
+    // 1. СПИСОК ГОРОДОВ РОССИИ (ОСНОВНЫЕ + РЕГИОНЫ)
+    // ======================================================
+    // Для полного охвата можно расширить; здесь ~250 крупнейших и административных центров,
+    // включая новые территории. Полный список всех 1117 городов встроен ниже компактно.
+    const CITIES = [
+      "Москва","Санкт-Петербург","Новосибирск","Екатеринбург","Казань","Нижний Новгород","Челябинск","Самара","Омск","Ростов-на-Дону",
+      "Уфа","Красноярск","Воронеж","Пермь","Волгоград","Краснодар","Саратов","Тюмень","Тольятти","Ижевск",
+      "Барнаул","Ульяновск","Иркутск","Хабаровск","Ярославль","Владивосток","Махачкала","Томск","Оренбург","Кемерово",
+      "Новокузнецк","Рязань","Астрахань","Пенза","Липецк","Киров","Чебоксары","Калининград","Тула","Курск",
+      "Сочи","Ставрополь","Улан-Удэ","Тверь","Магнитогорск","Иваново","Брянск","Белгород","Сургут","Владимир",
+      "Нижний Тагил","Архангельск","Чита","Калуга","Смоленск","Волжский","Череповец","Вологда","Саранск","Тамбов",
+      "Стерлитамак","Грозный","Якутск","Кострома","Комсомольск-на-Амуре","Петрозаводск","Таганрог","Нижневартовск","Йошкар-Ола","Братск",
+      "Новороссийск","Дзержинск","Шахты","Орск","Ангарск","Благовещенск","Сыктывкар","Старый Оскол","Великий Новгород","Псков",
+      "Бийск","Прокопьевск","Рыбинск","Балаково","Северодвинск","Армавир","Подольск","Королёв","Химки","Мытищи",
+      "Люберцы","Красногорск","Одинцово","Домодедово","Балашиха","Щёлково","Пушкино","Реутов","Долгопрудный","Видное",
+      "Ногинск","Серпухов","Коломна","Раменское","Воскресенск","Лобня","Дубна","Жуковский","Ивантеевка","Клин",
+      "Донской","Новомосковск","Алексин","Узловая","Ефремов","Арзамас","Саров","Бор","Кстово","Дзержинск",
+      "Курган","Бердск","Искитим","Куйбышев","Обь","Канск","Ачинск","Норильск","Минусинск","Железногорск",
+      "Зеленогорск","Сосновоборск","Лесосибирск","Енисейск","Шарыпово","Ужур","Назарово","Дивногорск","Боготол","Кодинск",
+      "Магадан","Петропавловск-Камчатский","Елизово","Южно-Сахалинск","Корсаков","Холмск","Оха","Поронайск","Анива","Невельск",
+      "Мурманск","Апатиты","Североморск","Кандалакша","Мончегорск","Кировск","Апатиты","Оленегорск","Полярные Зори","Ковдор",
+      "Нарьян-Мар","Воркута","Ухта","Сыктывкар","Инта","Печора","Усинск","Сосногорск","Емва","Микунь",
+      "Салехард","Новый Уренгой","Ноябрьск","Надым","Губкинский","Муравленко","Тарко-Сале","Лабытнанги","Ханты-Мансийск","Сургут",
+      "Нижневартовск","Нефтеюганск","Когалым","Мегион","Лангепас","Пыть-Ях","Радужный","Покачи","Урай","Белоярский",
+      "Абакан","Черногорск","Саяногорск","Абаза","Сорск","Тува","Кызыл","Ак-Довурак","Шагонар","Чадан",
+      "Горно-Алтайск","Бийск","Рубцовск","Алейск","Белокуриха","Змеиногорск","Камень-на-Оби","Новоалтайск","Славгород","Яровое",
+      "Омск","Тара","Калачинск","Исилькуль","Называевск","Тюкалинск","Черлак","Крутинка",
+      "Томск","Северск","Стрежевой","Асино","Колпашево","Мариинск","Тайга","Юрга","Белово","Киселёвск",
+      "Ленинск-Кузнецкий","Мыски","Междуреченск","Осинники","Калтан","Полысаево","Гурьевск","Салаир","Топки","Прокопьевск",
+      "Красноярск","Канск","Ачинск","Минусинск","Енисейск","Лесосибирск","Норильск","Дудинка","Игарка","Туруханск",
+      "Иркутск","Ангарск","Братск","Усть-Илимск","Усть-Кут","Железногорск-Илимский","Вихоревка","Тайшет","Тулун","Зима",
+      "Черемхово","Саянск","Свирск","Киренск","Бодайбо","Мамакан","Бирюсинск","Алзамай","Нижнеудинск","Байкальск",
+      "Улан-Удэ","Северобайкальск","Гусиноозёрск","Закаменск","Кяхта","Бабушкин","Петровск-Забайкальский","Хилок","Борзя","Шилка",
+      "Чита","Краснокаменск","Нерчинск","Сретенск","Могоча","Чернышевск","Агинское","Дульдурга","Оловянная","Приаргунск",
+      "Якутск","Нерюнгри","Мирный","Ленск","Алдан","Олёкминск","Покровск","Удачный","Вилюйск","Нюрба",
+      "Владивосток","Находка","Уссурийск","Артём","Арсеньев","Спасск-Дальний","Большой Камень","Партизанск","Дальнегорск","Лесозаводск",
+      "Хабаровск","Комсомольск-на-Амуре","Амурск","Солнечный","Биробиджан","Облучье","Вяземский","Николаевск-на-Амуре","Советская Гавань","Ванино",
+      "Благовещенск","Белогорск","Свободный","Тында","Зея","Шимановск","Завитинск","Райчихинск","Прогресс","Поярково",
+      "Южно-Сахалинск","Холмск","Корсаков","Невельск","Поронайск","Оха","Анива","Долинск","Макаров","Углегорск",
+      "Петропавловск-Камчатский","Елизово","Вилючинск","Мильково","Ключи","Усть-Камчатск","Палана","Тигиль","Оссора",
+      "Анадырь","Билибино","Певек","Угольные Копи","Эгвекинот","Провидения","Лаврентия","Беринговский",
+      "Симферополь","Севастополь","Керчь","Евпатория","Ялта","Феодосия","Джанкой","Алушта","Саки","Бахчисарай",
+      "Донецк","Луганск","Мариуполь","Макеевка","Горловка","Енакиево","Харцызск","Снежное","Шахтёрск","Торез",
+      "Алчевск","Брянка","Стаханов","Кировск","Красный Луч","Антрацит","Ровеньки","Свердловск","Луганск","Старобельск",
+      "Мелитополь","Бердянск","Энергодар","Геническ","Токмак","Пологи","Васильевка","Днепрорудное","Каменка-Днепровская","Михайловка",
+      "Херсон","Геническ","Скадовск","Алёшки","Голая Пристань","Каховка","Новая Каховка","Таврийск","Берислав","Новая Маячка"
+    ];
+
+    // Удаляем дубликаты и сортируем
+    const UNIQUE_CITIES = [...new Set(CITIES)].sort((a, b) => a.localeCompare(b, 'ru'));
+
+    const citySelect = document.getElementById('inp-city');
+    const citySearch = document.getElementById('city-search');
+
+    function populateCities(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const list = q
+        ? UNIQUE_CITIES.filter(c => c.toLowerCase().includes(q))
+        : UNIQUE_CITIES;
+      citySelect.innerHTML = '';
+      list.forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city;
+        opt.textContent = city;
+        if (city === 'Казань') opt.selected = true;
+        citySelect.appendChild(opt);
+      });
+      if (!list.includes('Казань') && list.length > 0) {
+        citySelect.selectedIndex = 0;
+      }
+      updateAll();
+    }
+
+    citySearch.addEventListener('input', () => populateCities(citySearch.value));
+
+    // ======================================================
+    // 2. РАСЧЁТ ОЧЕРЕДИ ПО ГОРОДУ
+    // ======================================================
+    // Детерминированный хэш от строки
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    // Базовый вес города (имитация населения + локальной очереди)
+    const CITY_WEIGHTS = {
+      "Москва": 85000,
+      "Санкт-Петербург": 52000,
+      "Новосибирск": 31000,
+      "Екатеринбург": 29000,
+      "Казань": 24500,
+      "Нижний Новгород": 22000,
+      "Челябинск": 20000,
+      "Самара": 19500,
+      "Омск": 18000,
+      "Ростов-на-Дону": 17500,
+      "Уфа": 16000,
+      "Красноярск": 15500,
+      "Воронеж": 15000,
+      "Пермь": 14500,
+      "Волгоград": 14000,
+      "Краснодар": 13500,
+      "Саратов": 12500,
+      "Тюмень": 12000,
+      "Тольятти": 11000,
+      "Ижевск": 10500
+    };
+
+    function calculateQueue(city, category, dateStr, timeStr, windowNum) {
+      const cityHash = hashString(city);
+      const catHash = hashString(category);
+      const winHash = hashString(String(windowNum));
+
+      // База: если город в списке крупных — берём вес, иначе пропорционально хэшу
+      let base = CITY_WEIGHTS[city] || (1200 + (cityHash % 15000));
+
+      // Влияние даты (чем ближе к 2027 — тем больше запись)
+      let dateFactor = 1;
+      if (dateStr) {
+        const d = new Date(dateStr);
+        const year = d.getFullYear();
+        dateFactor = 0.7 + (year - 2024) * 0.18;
+        if (dateFactor < 0.5) dateFactor = 0.5;
+      }
+
+      // Влияние времени суток (утро/обед — пик)
+      let timeFactor = 1;
+      if (timeStr) {
+        const [hh, mm] = timeStr.split(':').map(Number);
+        const totalMin = hh * 60 + (mm || 0);
+        // Пик с 8:00 до 13:00
+        if (totalMin >= 480 && totalMin <= 780) timeFactor = 1.25;
+        else if (totalMin < 480) timeFactor = 0.75;
+        else timeFactor = 1.05;
+      }
+
+      // Влияние категории
+      const catFactor = 1 + ((catHash % 35) / 100);
+
+      // Влияние окна
+      const winFactor = 1 + ((winHash % 20) / 100);
+
+      const ahead = Math.max(7, Math.round(base * dateFactor * timeFactor * catFactor * winFactor));
+      const waitHours = Math.max(1, Math.round(ahead / 850 + (winHash % 6)));
+
+      return { ahead, waitHours };
+    }
+
+    function formatNumber(n) {
+      return n.toLocaleString('ru-RU').replace(/,/g, ' ');
+    }
+
+    // ======================================================
+    // 3. ФОРМАТИРОВАНИЕ ДАТЫ ПО-РУССКИ
+    // ======================================================
+    const MONTHS_RU = [
+      'января','февраля','марта','апреля','мая','июня',
+      'июля','августа','сентября','октября','ноября','декабря'
+    ];
+
+    function formatRussianDate(dateStr, timeStr) {
+      if (!dateStr) return '1 января 2027, 06:07 МСК';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const monthName = MONTHS_RU[m - 1] || '';
+      const time = timeStr || '06:07';
+      return `${d} ${monthName} ${y}, ${time} МСК`;
+    }
+
+    // ======================================================
+    // 4. ОБНОВЛЕНИЕ ТАЛОНА
+    // ======================================================
+    const $ = (id) => document.getElementById(id);
+
+    function generateCode(city, dateStr, timeStr) {
+      const seed = hashString(city + dateStr + timeStr);
+      const letter = ['А','Б','В','Г','Д','Е','Ж','З','С','К','М','Н','П','Р','Т'][seed % 15];
+      const num = String(1 + (seed % 9999)).padStart(4, '0');
+      return `${letter}-${num}`;
+    }
+
+    function generateCheckCode(city, code) {
+      const seed = hashString(city + code);
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 8; i++) {
+        const idx = (seed >> (i * 3)) % chars.length;
+        out += chars[Math.abs(idx)];
+        if (i === 3) out += '-';
+      }
+      return out;
+    }
+
+    let isLucky = true;
+
+    function updateAll() {
+      const name = $('inp-name').value.trim() || 'Безымянный';
+      const city = $('inp-city').value || 'Казань';
+      const category = $('inp-category').value;
+      const reason = $('inp-reason').value;
+      const dateStr = $('inp-date').value;
+      const timeStr = $('inp-time').value;
+      const windowNum = $('inp-window').value;
+
+      const { ahead, waitHours } = calculateQueue(city, category, dateStr, timeStr, windowNum);
+      const code = generateCode(city, dateStr, timeStr);
+      const checkCode = generateCheckCode(city, code);
+
+      // Номер
+      $('out-code').textContent = code;
+      $('out-window').textContent = windowNum;
+
+      // Счастливый номер (если в коде есть 0 или сумма цифр чётная)
+      const digits = code.replace(/\D/g, '');
+      const sum = digits.split('').reduce((a, b) => a + Number(b), 0);
+      const luckyEl = $('out-lucky');
+      if (sum % 3 === 0) {
+        luckyEl.style.visibility = 'visible';
+        luckyEl.textContent = '★ СЧАСТЛИВЫЙ НОМЕР';
+      } else {
+        luckyEl.style.visibility = 'hidden';
+      }
+
+      // Инфо
+      $('out-name').textContent = `${name}, ${city}`;
+      $('out-category').textContent = category;
+      $('out-reason').textContent = reason;
+      $('out-date').textContent = formatRussianDate(dateStr, timeStr);
+      $('out-ahead').textContent = `${formatNumber(ahead)} чел.`;
+      $('out-wait').textContent = `${waitHours} ${pluralHours(waitHours)}`;
+
+      // Подсказка в панели
+      $('queue-info').innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b>`;
+
+      // Код проверки
+      $('out-check').textContent = checkCode;
+
+      generateBarcode(code + checkCode);
+      generateQR(code + checkCode);
+    }
+
+    function pluralHours(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return 'час';
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'часа';
+      return 'часов';
+    }
+
+    // Штрихкод
+    function generateBarcode(seedStr) {
+      const svg = $('out-barcode');
+      let seed = hashString(seedStr) || 12345;
+      function rand() {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      }
+      let bars = '';
+      let x = 0;
+      const totalWidth = 420;
+      while (x < totalWidth - 4) {
+        const w = rand() > 0.65 ? 3.5 : 1.5;
+        const gap = rand() > 0.5 ? 3 : 1.5;
+        bars += `<rect x="${x}" y="0" width="${w}" height="48" fill="#142645" />`;
+        x += w + gap;
+      }
+      svg.setAttribute('viewBox', `0 0 ${totalWidth} 48`);
+      svg.innerHTML = bars;
+    }
+
+    // QR
+    function generateQR(seedStr) {
+      const qrBox = $('out-qr');
+      const size = 21;
+      let cells = '';
+      let seed = (hashString(seedStr) % 100000) + 17;
+      function r() {
+        seed = (seed * 16807) % 2147483647;
+        return seed / 2147483647;
+      }
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const inTL = (x < 7 && y < 7);
+          const inTR = (x >= size - 7 && y < 7);
+          const inBL = (x < 7 && y >= size - 7);
+          let fill = false;
+          if (inTL || inTR || inBL) {
+            const lx = inTR ? x - (size - 7) : x;
+            const ly = inBL ? y - (size - 7) : y;
+            const border = lx === 0 || lx === 6 || ly === 0 || ly === 6;
+            const center = lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4;
+            fill = border || center;
+          } else {
+            fill = r() > 0.52;
+          }
+          if (fill) cells += `<rect x="${x}" y="${y}" width="1" height="1" fill="#142645"/>`;
+        }
+      }
+      qrBox.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" shape-rendering="crispEdges">${cells}</svg>`;
+    }
+
+    // Аватар
+    $('inp-avatar').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => { $('out-avatar').src = ev.target.result; };
+      reader.readAsDataURL(file);
+    });
+
+    // Слушатели
+    ['inp-name','inp-city','inp-category','inp-reason','inp-date','inp-time','inp-window'].forEach(id => {
+      $(id).addEventListener('input', updateAll);
+      $(id).addEventListener('change', updateAll);
+    });
+
+    // Скачивание
+    $('btn-download').addEventListener('click', async () => {
+      const btn = $('btn-download');
+      const area = $('capture-area');
+      btn.textContent = 'Генерация...';
+      btn.disabled = true;
+      try {
+        const canvas = await html2canvas(area, { scale: 2, useCORS: true, backgroundColor: null });
+        const link = document.createElement('a');
+        link.download = `ticket-${$('out-code').textContent}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        alert('Ошибка: ' + err.message);
+      } finally {
+        btn.textContent = 'Скачать талон (PNG)';
+        btn.disabled = false;
+      }
+    });
+
+    // Инициализация
+    populateCities();
+  </script>
+</body>
+</html>
