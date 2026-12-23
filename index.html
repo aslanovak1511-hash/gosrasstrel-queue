@@ -15,7 +15,6 @@
     }
     .app { max-width: 760px; margin: 0 auto; }
 
-    /* СТЕППЕР */
     .stepper {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       margin-bottom: 24px; font-size: 12px; color: #8faad6; font-weight: 700;
@@ -38,7 +37,6 @@
     .step.done .step-num { background: #1f8a4c; }
     .sep { color: #3a5a8c; }
 
-    /* ПАНЕЛЬ */
     .panel {
       background: rgba(15,32,63,0.88);
       border: 1px solid rgba(255,255,255,0.12);
@@ -104,7 +102,6 @@
     .btn-secondary { background: #1d3c6e; color: #dce9ff; border: 1px solid rgba(255,255,255,0.15); }
     .btn-secondary:hover { background: #274e8c; }
 
-    /* ТАЛОН */
     .ticket-stage { display: flex; justify-content: center; }
     .poster-bg {
       background: #0e2243;
@@ -216,13 +213,9 @@
       <div class="step" id="st-3"><span class="step-num" id="sn-3">3</span> Талон</div>
     </div>
 
-    <!-- ШАГ 1: только ФИО, телефон, почта, фото -->
+    <!-- ШАГ 1: только телефон, почта, фото -->
     <div class="panel active" id="panel-1">
       <h2>Шаг 1. Регистрация</h2>
-      <div class="field">
-        <label>ФИО заявителя</label>
-        <input type="text" id="inp-name" value="Дилюк Рагнвиндр" placeholder="Введите ФИО...">
-      </div>
       <div class="field">
         <label>Телефон</label>
         <input type="tel" id="inp-phone" value="+7 (900) 000-00-00" placeholder="+7 ...">
@@ -241,7 +234,7 @@
       </div>
     </div>
 
-    <!-- ШАГ 2: город, место, услуга, причина, категория, льгота, окно, дата/время -->
+    <!-- ШАГ 2 -->
     <div class="panel" id="panel-2">
       <h2>Шаг 2. Очередь, льготы и время</h2>
 
@@ -341,7 +334,7 @@
       </div>
     </div>
 
-    <!-- ШАГ 3: ГОТОВЫЙ ТАЛОН -->
+    <!-- ШАГ 3 -->
     <div class="panel" id="panel-3">
       <h2>Шаг 3. Ваш талон готов</h2>
       <div class="ticket-stage">
@@ -393,7 +386,6 @@
                   <div class="stamp" id="out-stamp">ЗАПИСАН<small>В ОЧЕРЕДЬ</small></div>
                 </div>
                 <div class="applicant-info">
-                  <!-- Заявитель жёстко зашит: В.В. Путин -->
                   <div class="info-item">
                     <div class="label">ЗАЯВИТЕЛЬ</div>
                     <div class="value" id="out-name">В.В. Путин, Казань</div>
@@ -438,9 +430,6 @@
   </div>
 
   <script>
-    // ======================================================
-    // ГОРОДА РФ
-    // ======================================================
     const CITIES = [
       "Москва","Санкт-Петербург","Новосибирск","Екатеринбург","Казань","Нижний Новгород","Челябинск","Самара","Омск","Ростов-на-Дону",
       "Уфа","Красноярск","Воронеж","Пермь","Волгоград","Краснодар","Саратов","Тюмень","Тольятти","Ижевск",
@@ -483,9 +472,6 @@
 
     const UNIQUE_CITIES = [...new Set(CITIES)].sort((a, b) => a.localeCompare(b, 'ru'));
 
-    // ======================================================
-    // ЛЬГОТЫ
-    // ======================================================
     const BENEFITS = {
       none:           { label: 'Без льготы',                      factor: 1.0,  priority: '' },
       orphan:         { label: 'Сирота / оставшийся без попечения родителей', factor: 0.35, priority: 'Приоритет 1-й линии' },
@@ -503,9 +489,6 @@
       other:          { label: 'Иная льготная категория',         factor: 0.65, priority: 'Льготное обслуживание' }
     };
 
-    // ======================================================
-    // УТИЛИТЫ
-    // ======================================================
     function hashString(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -525,7 +508,6 @@
       "Тольятти": 11000, "Ижевск": 10500
     };
 
-    // Очередь считается от старта 01.01.2027 00:00.
     function calculateQueue(city, dateStr, timeStr, windowNum, benefitKey) {
       const cityHash = hashString(city);
       const winHash = hashString(String(windowNum));
@@ -538,7 +520,7 @@
       if (isNaN(target)) target = start;
 
       const diffMinutes = Math.max(0, Math.floor((target - start) / 60000));
-      const flowPerMinute = Math.max(0.6, base / 1440); // за сутки проходит base
+      const flowPerMinute = Math.max(0.6, base / 1440);
       let ahead = Math.round(diffMinutes * flowPerMinute);
 
       ahead = Math.round(ahead * (1 + ((winHash % 15) / 100)));
@@ -596,9 +578,6 @@
       return 'часов';
     }
 
-    // ======================================================
-    // ГОРОДА
-    // ======================================================
     const citySelect = $('inp-city');
     const citySearch = $('city-search');
 
@@ -617,11 +596,7 @@
     }
     citySearch.addEventListener('input', () => populateCities(citySearch.value));
 
-    // ======================================================
-    // ОБНОВЛЕНИЕ ТАЛОНА
-    // ======================================================
     function updateAll() {
-      // Заявитель жёстко зашит: В.В. Путин (не берётся из inp-name)
       const city = $('inp-city').value || 'Казань';
       const reason = $('inp-reason').value;
       const category = $('inp-category').value;
@@ -648,7 +623,7 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      // ЖЁСТКО: заявитель всегда В.В. Путин
+      // Заявитель жёстко зашит
       $('out-name').textContent = `В.В. Путин, ${city}`;
       $('out-category').textContent = category;
       $('out-reason').textContent = reason;
@@ -656,7 +631,6 @@
       $('out-ahead').textContent = `${formatNumber(ahead)} чел.`;
       $('out-wait').textContent = waitHours === 0 ? 'без ожидания' : `${waitHours} ${pluralHours(waitHours)}`;
 
-      // Льгота-подсказка
       const hint = $('benefit-hint');
       if (benefitKey !== 'none') {
         const savedPct = Math.round((1 - benefit.factor) * 100);
@@ -666,7 +640,6 @@
         hint.classList.remove('show');
       }
 
-      // Превью
       const qInfo = $('queue-info');
       if (benefitKey !== 'none') {
         qInfo.innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b> <span class="benefit-tag">${benefit.priority}</span>`;
@@ -744,9 +717,6 @@
       el.addEventListener('change', updateAll);
     });
 
-    // ======================================================
-    // ШАГИ
-    // ======================================================
     function setStep(n) {
       [1,2,3].forEach(i => {
         $('panel-' + i).classList.toggle('active', i === n);
