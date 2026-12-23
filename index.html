@@ -173,14 +173,11 @@
     .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
     .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
     .info-item .value { font-size: 12.5px; font-weight: 800; color: #162540; line-height: 1.2; }
-    .official-name {
-      font-size: 12.5px; font-weight: 900; color: #102447;
-      margin-bottom: 2px;
-    }
+    .official-name { font-size: 12.5px; font-weight: 900; color: #102447; margin-bottom: 2px; }
     .owner-line {
       font-size: 11.5px; font-weight: 700; color: #435372;
-      border-top: 1px solid #d5dbe5;
-      padding-top: 3px;
+      border-top: 1px solid #d5dbe5; padding-top: 3px;
+      min-height: 17px;
     }
     .notch {
       position: absolute; width: 22px; height: 22px; background: #0e2243; border-radius: 50%;
@@ -222,20 +219,20 @@
       <div class="step" id="st-3"><span class="step-num" id="sn-3">3</span> Талон</div>
     </div>
 
-    <!-- ШАГ 1 -->
+    <!-- ШАГ 1: Поля пустые до ввода -->
     <div class="panel active" id="panel-1">
       <h2>Шаг 1. Регистрация</h2>
       <div class="field">
         <label>ФИО владельца талона</label>
-        <input type="text" id="inp-name" value="Дилюк Рагнвиндр" placeholder="Введите ФИО...">
+        <input type="text" id="inp-name" value="" placeholder="Введите ФИО...">
       </div>
       <div class="field">
         <label>Телефон</label>
-        <input type="tel" id="inp-phone" value="+7 (900) 000-00-00" placeholder="+7 ...">
+        <input type="tel" id="inp-phone" value="" placeholder="+7 (___) ___-__-__">
       </div>
       <div class="field">
         <label>E-mail</label>
-        <input type="email" id="inp-email" value="diluc@example.ru" placeholder="you@example.ru">
+        <input type="email" id="inp-email" value="" placeholder="you@example.ru">
       </div>
       <div class="field">
         <label>Фото / Аватар</label>
@@ -402,7 +399,7 @@
                   <div class="info-item">
                     <div class="label">ЗАЯВИТЕЛЬ</div>
                     <div class="official-name" id="out-official">В.В. Путин</div>
-                    <div class="owner-line" id="out-owner">Дилюк Рагвиндр, Казань</div>
+                    <div class="owner-line" id="out-owner"></div>
                   </div>
                   <div class="info-item"><div class="label">КАТЕГОРИЯ</div><div class="value" id="out-category">Фанат Шамана</div></div>
                   <div class="info-item"><div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div><div class="value" id="out-reason">Какая-то бурмалда</div></div>
@@ -611,7 +608,7 @@
     citySearch.addEventListener('input', () => populateCities(citySearch.value));
 
     function updateAll() {
-      const ownerName = $('inp-name').value.trim() || 'Безымянный';
+      const ownerName = $('inp-name').value.trim();
       const city = $('inp-city').value || 'Казань';
       const reason = $('inp-reason').value;
       const category = $('inp-category').value;
@@ -638,9 +635,11 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      // Сверху — жёстко В.В. Путин, ниже — ФИО и город владельца
+      // Сверху официальный заявитель, ниже — введённое ФИО + город (или пусто, если не введено)
       $('out-official').textContent = 'В.В. Путин';
-      $('out-owner').textContent = `${ownerName}, ${city}`;
+      const ownerText = ownerName ? `${ownerName}, ${city}` : city;
+      $('out-owner').textContent = ownerText;
+
       $('out-category').textContent = category;
       $('out-reason').textContent = reason;
       $('out-date').textContent = formatRussianDate(dateStr, timeStr);
