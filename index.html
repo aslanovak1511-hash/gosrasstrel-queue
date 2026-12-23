@@ -104,9 +104,7 @@
     .btn-secondary { background: #1d3c6e; color: #dce9ff; border: 1px solid rgba(255,255,255,0.15); }
     .btn-secondary:hover { background: #274e8c; }
 
-    /* ============================================
-       ТАЛОН (ПЕРВЫЙ РЕФЕРЕНС)
-       ============================================ */
+    /* ТАЛОН */
     .ticket-stage { display: flex; justify-content: center; }
     .poster-bg {
       background: #0e2243;
@@ -178,20 +176,6 @@
     .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
     .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
     .info-item .value { font-size: 12.5px; font-weight: 800; color: #162540; line-height: 1.2; }
-    .official-row {
-      background: #e7edf7;
-      border: 1px solid #b7c8e0;
-      border-radius: 6px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .official-row .o-label {
-      font-size: 9.5px; font-weight: 800; color: #52678a; text-transform: uppercase;
-    }
-    .official-row .o-value {
-      font-size: 12.5px; font-weight: 900; color: #102447;
-    }
     .notch {
       position: absolute; width: 22px; height: 22px; background: #0e2243; border-radius: 50%;
       top: 50%; transform: translateY(-50%); z-index: 5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
@@ -232,31 +216,20 @@
       <div class="step" id="st-3"><span class="step-num" id="sn-3">3</span> Талон</div>
     </div>
 
-    <!-- ШАГ 1: РЕГИСТРАЦИЯ -->
+    <!-- ШАГ 1: только ФИО, телефон, почта, фото -->
     <div class="panel active" id="panel-1">
       <h2>Шаг 1. Регистрация</h2>
       <div class="field">
         <label>ФИО заявителя</label>
         <input type="text" id="inp-name" value="Дилюк Рагнвиндр" placeholder="Введите ФИО...">
       </div>
-      <div class="row">
-        <div class="field">
-          <label>Дата рождения</label>
-          <input type="date" id="inp-birth" value="1995-04-30">
-        </div>
-        <div class="field">
-          <label>Телефон</label>
-          <input type="tel" id="inp-phone" value="+7 (900) 000-00-00" placeholder="+7 ...">
-        </div>
+      <div class="field">
+        <label>Телефон</label>
+        <input type="tel" id="inp-phone" value="+7 (900) 000-00-00" placeholder="+7 ...">
       </div>
       <div class="field">
-        <label>E-mail (опционально)</label>
+        <label>E-mail</label>
         <input type="email" id="inp-email" value="diluc@example.ru" placeholder="you@example.ru">
-      </div>
-      <div class="field">
-        <label>Город проживания (все города РФ)</label>
-        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
-        <select id="inp-city"></select>
       </div>
       <div class="field">
         <label>Фото / Аватар</label>
@@ -268,9 +241,15 @@
       </div>
     </div>
 
-    <!-- ШАГ 2: ОЧЕРЕДЬ И ЛЬГОТЫ -->
+    <!-- ШАГ 2: город, место, услуга, причина, категория, льгота, окно, дата/время -->
     <div class="panel" id="panel-2">
-      <h2>Шаг 2. Место расстрела, очередь, льготы и время</h2>
+      <h2>Шаг 2. Очередь, льготы и время</h2>
+
+      <div class="field">
+        <label>Город проживания (все города РФ)</label>
+        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
+        <select id="inp-city"></select>
+      </div>
 
       <div class="field">
         <label>Место расстрела</label>
@@ -284,26 +263,15 @@
       </div>
 
       <div class="field">
-        <label>Услуга</label>
-        <select id="inp-service">
-          <option>Запись на расстрел</option>
+        <label>Причина обращения</label>
+        <select id="inp-reason">
           <option>Какая-то бурмалда</option>
+          <option>Запись на расстрел</option>
           <option>Проверка хлопушки</option>
           <option>Справка о надежде</option>
           <option>Оплата подписки ГОССОСУ</option>
           <option>Жалоба на окно №2</option>
         </select>
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label>Дата приёма</label>
-          <input type="date" id="inp-date" value="2027-01-01" min="2027-01-01">
-        </div>
-        <div class="field">
-          <label>Время (МСК)</label>
-          <input type="time" id="inp-time" value="06:07">
-        </div>
       </div>
 
       <div class="field">
@@ -339,6 +307,17 @@
         <div class="benefit-hint" id="benefit-hint"></div>
       </div>
 
+      <div class="row">
+        <div class="field">
+          <label>Дата приёма</label>
+          <input type="date" id="inp-date" value="2027-01-01" min="2027-01-01">
+        </div>
+        <div class="field">
+          <label>Время (МСК)</label>
+          <input type="time" id="inp-time" value="06:07">
+        </div>
+      </div>
+
       <div class="field">
         <label>Окно</label>
         <select id="inp-window">
@@ -362,7 +341,7 @@
       </div>
     </div>
 
-    <!-- ШАГ 3: ТАЛОН -->
+    <!-- ШАГ 3: ГОТОВЫЙ ТАЛОН -->
     <div class="panel" id="panel-3">
       <h2>Шаг 3. Ваш талон готов</h2>
       <div class="ticket-stage">
@@ -414,19 +393,16 @@
                   <div class="stamp" id="out-stamp">ЗАПИСАН<small>В ОЧЕРЕДЬ</small></div>
                 </div>
                 <div class="applicant-info">
-                  <div class="info-item"><div class="label">ЗАЯВИТЕЛЬ</div><div class="value" id="out-name">Дилюк, Казань</div></div>
+                  <!-- Заявитель жёстко зашит: В.В. Путин -->
+                  <div class="info-item">
+                    <div class="label">ЗАЯВИТЕЛЬ</div>
+                    <div class="value" id="out-name">В.В. Путин, Казань</div>
+                  </div>
                   <div class="info-item"><div class="label">КАТЕГОРИЯ</div><div class="value" id="out-category">Фанат Шамана</div></div>
                   <div class="info-item"><div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div><div class="value" id="out-reason">Какая-то бурмалда</div></div>
                   <div class="info-item"><div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div><div class="value" id="out-date">1 января 2027, 06:07 МСК</div></div>
                 </div>
               </div>
-
-              <!-- Жёстко зашитая строка для всех пользователей -->
-              <div class="official-row">
-                <div class="o-label">ЗАЯВИТЕЛЬ (ОФИЦИАЛЬНО)</div>
-                <div class="o-value" id="out-official">В.В. Путин</div>
-              </div>
-
               <div class="dashed-line"></div>
               <div class="waiting-row">
                 <div class="waiting-col"><div class="label">ПЕРЕД ВАМИ</div><div class="val" id="out-ahead">2 027 чел.</div></div>
@@ -549,32 +525,25 @@
       "Тольятти": 11000, "Ижевск": 10500
     };
 
-    // Расчёт очереди: база зависит от даты/времени.
-    // Чем ближе к 01.01.2027 00:00 — тем меньше людей впереди.
+    // Очередь считается от старта 01.01.2027 00:00.
     function calculateQueue(city, dateStr, timeStr, windowNum, benefitKey) {
       const cityHash = hashString(city);
       const winHash = hashString(String(windowNum));
       const benefit = BENEFITS[benefitKey] || BENEFITS.none;
 
-      // Базовая вместимость города
       let base = CITY_WEIGHTS[city] || (1200 + (cityHash % 15000));
 
-      // Расчёт минут от старта 01.01.2027 00:00
       const start = new Date('2027-01-01T00:00:00');
       let target = new Date((dateStr || '2027-01-01') + 'T' + (timeStr || '00:00') + ':00');
       if (isNaN(target)) target = start;
 
       const diffMinutes = Math.max(0, Math.floor((target - start) / 60000));
-      // 0 минут -> почти 0 людей (самые первые)
-      // Каждые 10 минут добавляют пропорционально городу
       const flowPerMinute = Math.max(0.6, base / 1440); // за сутки проходит base
       let ahead = Math.round(diffMinutes * flowPerMinute);
 
-      // Окно немного влияет
       ahead = Math.round(ahead * (1 + ((winHash % 15) / 100)));
-
-      // Льгота
       ahead = Math.round(ahead * benefit.factor);
+
       if (benefitKey !== 'none' && benefit.factor <= 0.35) {
         ahead = Math.min(ahead, Math.max(1, Math.round(ahead)));
       }
@@ -628,7 +597,7 @@
     }
 
     // ======================================================
-    // ГОРОДА В СЕЛЕКТ
+    // ГОРОДА
     // ======================================================
     const citySelect = $('inp-city');
     const citySearch = $('city-search');
@@ -652,9 +621,9 @@
     // ОБНОВЛЕНИЕ ТАЛОНА
     // ======================================================
     function updateAll() {
-      const name = $('inp-name').value.trim() || 'Безымянный';
+      // Заявитель жёстко зашит: В.В. Путин (не берётся из inp-name)
       const city = $('inp-city').value || 'Казань';
-      const service = $('inp-service').value;
+      const reason = $('inp-reason').value;
       const category = $('inp-category').value;
       const dateStr = $('inp-date').value;
       const timeStr = $('inp-time').value;
@@ -679,17 +648,15 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      $('out-name').textContent = `${name}, ${city}`;
+      // ЖЁСТКО: заявитель всегда В.В. Путин
+      $('out-name').textContent = `В.В. Путин, ${city}`;
       $('out-category').textContent = category;
-      $('out-reason').textContent = service;
+      $('out-reason').textContent = reason;
       $('out-date').textContent = formatRussianDate(dateStr, timeStr);
       $('out-ahead').textContent = `${formatNumber(ahead)} чел.`;
       $('out-wait').textContent = waitHours === 0 ? 'без ожидания' : `${waitHours} ${pluralHours(waitHours)}`;
 
-      // Жёстко зашитая строка
-      $('out-official').textContent = 'В.В. Путин';
-
-      // Подсказка льготы
+      // Льгота-подсказка
       const hint = $('benefit-hint');
       if (benefitKey !== 'none') {
         const savedPct = Math.round((1 - benefit.factor) * 100);
@@ -770,7 +737,7 @@
       reader.readAsDataURL(file);
     });
 
-    ['inp-name','inp-city','inp-service','inp-category','inp-date','inp-time','inp-window','inp-benefit','inp-birth','inp-phone','inp-email','inp-place'].forEach(id => {
+    ['inp-city','inp-reason','inp-category','inp-date','inp-time','inp-window','inp-benefit','inp-place'].forEach(id => {
       const el = $(id);
       if (!el) return;
       el.addEventListener('input', updateAll);
