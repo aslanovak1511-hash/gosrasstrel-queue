@@ -26,7 +26,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 40px;
-      max-width: 1180px;
+      max-width: 1220px;
       width: 100%;
       justify-content: center;
       align-items: flex-start;
@@ -38,20 +38,45 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
       padding: 24px;
-      width: 390px;
+      width: 410px;
       box-shadow: 0 15px 35px rgba(0,0,0,0.4);
       backdrop-filter: blur(10px);
     }
 
     .controls h2 {
       font-size: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       color: #7fb3ff;
       border-bottom: 1px solid rgba(255,255,255,0.1);
       padding-bottom: 10px;
     }
 
-    .field { margin-bottom: 13px; }
+    /* СТЕППЕР В ПАНЕЛИ */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 11px;
+      color: #8faad6;
+      flex-wrap: wrap;
+    }
+    .step-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #21467c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #dce9ff;
+      font-size: 10px;
+    }
+    .step-dot.active { background: #102447; color: #fff; border: 1.5px solid #7fb3ff; }
+    .step-dot.done { background: #1f8a4c; color: #fff; }
+    .step-sep { color: #3a5a8c; }
+
+    .field { margin-bottom: 12px; }
 
     .field label {
       display: block;
@@ -82,20 +107,11 @@
       box-shadow: 0 0 0 2px rgba(77,155,255,0.2);
     }
 
-    .field select option {
-      background: #0d2042;
-      color: #fff;
-    }
+    .field select option { background: #0d2042; color: #fff; }
 
-    .field input[type="file"] {
-      padding: 6px;
-      font-size: 12px;
-    }
-
+    .field input[type="file"] { padding: 6px; font-size: 12px; }
     .field input[type="date"],
-    .field input[type="time"] {
-      color-scheme: dark;
-    }
+    .field input[type="time"] { color-scheme: dark; }
 
     .row { display: flex; gap: 10px; }
     .row .field { flex: 1; }
@@ -110,7 +126,6 @@
       margin-bottom: 12px;
       line-height: 1.4;
     }
-
     .queue-preview b { color: #fff; }
 
     .btn {
@@ -133,13 +148,145 @@
       box-shadow: 0 6px 20px rgba(255, 50, 50, 0.35);
       margin-top: 6px;
     }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 50, 50, 0.55); }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(255, 50, 50, 0.55);
+    /* МОБИЛЬНАЯ КАРТОЧКА ПОДТВЕРЖДЕНИЯ (ИЗ 2-ГО РЕФЕРЕНСА) */
+    .mobile-card-wrap {
+      width: 390px;
+      background: #f1f4f9;
+      color: #102447;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+      position: relative;
     }
 
-    /* ПРЕВЬЮ ТАЛОНА */
+    .mobile-topbar {
+      background: #f1f4f9;
+      padding: 14px 18px 6px;
+      font-size: 11px;
+      color: #5c6f8c;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mobile-heading {
+      padding: 0 18px 12px;
+      font-size: 23px;
+      font-weight: 900;
+      color: #0e2140;
+    }
+
+    .mobile-stepper {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 18px 14px;
+      font-size: 10.5px;
+      color: #627696;
+      font-weight: 600;
+    }
+    .m-step-check {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #d7f2e0; color: #1c8a4c;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 900;
+    }
+    .m-step-num {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #102447; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 800;
+    }
+    .m-step-line { width: 14px; height: 1px; background: #c3cede; }
+
+    .mobile-card {
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      margin: 0 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(16,36,71,0.08);
+      padding-bottom: 80px;
+    }
+
+    .mc-top {
+      padding: 16px 18px 12px;
+    }
+
+    .mc-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0e2140;
+      margin-bottom: 10px;
+    }
+
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #e3f6ea;
+      color: #1f7a45;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .queue-banner {
+      background: #e5eefb;
+      padding: 14px 18px;
+      border-top: 1px solid #d3e0f4;
+      border-bottom: 1px dashed #b9cbe6;
+    }
+    .queue-banner .lbl {
+      font-size: 12px;
+      color: #556b8d;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .queue-banner .num {
+      font-size: 40px;
+      font-weight: 900;
+      color: #102447;
+      letter-spacing: -1px;
+      line-height: 1.05;
+    }
+
+    .info-table {
+      padding: 4px 18px 10px;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid #eef1f6;
+      gap: 12px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .k { font-size: 13px; color: #6b7c98; }
+    .info-row .v { font-size: 13.5px; font-weight: 800; color: #102447; text-align: right; }
+
+    .toast {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f2242;
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    /* ============================================
+       СТИЛЬ СТАРОГО ТАЛОНА (ГОСРАССТРЕЛ)
+       ============================================ */
     .ticket-wrapper { display: flex; justify-content: center; }
 
     .poster-bg {
@@ -170,7 +317,6 @@
       );
     }
 
-    /* ШАПКА */
     .ticket-header {
       background: #102447;
       color: #fff;
@@ -180,9 +326,7 @@
       align-items: center;
       border-bottom: 2px solid #fff;
     }
-
     .header-left { display: flex; align-items: center; gap: 10px; }
-
     .emblem {
       width: 44px; height: 44px;
       border-radius: 50%;
@@ -192,13 +336,8 @@
       flex-shrink: 0;
     }
     .emblem svg { width: 36px; height: 36px; }
-
-    .brand-title {
-      font-size: 21px; font-weight: 900;
-      letter-spacing: 0.5px; line-height: 1.1; color: #fff;
-    }
+    .brand-title { font-size: 21px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.1; color: #fff; }
     .brand-sub { font-size: 10.5px; color: #a9c1e6; margin-top: 2px; }
-
     .header-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
     .partner-label { font-size: 8.5px; color: #8faad6; text-transform: uppercase; letter-spacing: 0.5px; }
     .wayment-logo { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
@@ -210,83 +349,48 @@
     .wayment-text { font-size: 13px; font-weight: 800; line-height: 1; color: #fff; }
     .wayment-url { font-size: 8px; color: #a9c1e6; margin-top: 2px; }
 
-    /* ЧЕРНАЯ ПОЛОСА */
     .ticket-bar {
       background: #091324; color: #e4ebf7;
       font-size: 9px; font-weight: 700; text-align: center;
       padding: 4px 10px;
     }
 
-    /* ОСНОВНАЯ ЧАСТЬ */
     .ticket-body { padding: 14px 18px 12px; position: relative; }
-
     .sub-labels {
       display: flex; justify-content: space-between;
       font-size: 10px; font-weight: 600; color: #6c778b;
       letter-spacing: 0.4px; margin-bottom: 2px;
     }
-
-    .number-row {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-bottom: 4px;
-    }
-
-    .ticket-code {
-      font-size: 50px; font-weight: 900; color: #142645;
-      letter-spacing: -1px; line-height: 1;
-    }
-
-    .ticket-window {
-      font-size: 46px; font-weight: 900; color: #d9232e; line-height: 1;
-    }
-
-    .lucky-star {
-      font-size: 11px; font-weight: 800; color: #c7951c;
-      letter-spacing: 0.4px; margin-bottom: 10px;
-    }
-
+    .number-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+    .ticket-code { font-size: 44px; font-weight: 900; color: #142645; letter-spacing: -1px; line-height: 1; }
+    .ticket-window { font-size: 44px; font-weight: 900; color: #d9232e; line-height: 1; }
+    .lucky-star { font-size: 11px; font-weight: 800; color: #c7951c; letter-spacing: 0.4px; margin-bottom: 10px; }
     .dashed-line { border-top: 1.5px dashed #c2c6ce; margin: 8px 0 12px; }
 
-    /* БЛОК ЗАЯВИТЕЛЯ */
     .applicant-block { display: flex; gap: 14px; margin-bottom: 12px; align-items: flex-start; }
-
-    .avatar-box {
-      width: 126px; height: 142px;
-      position: relative; flex-shrink: 0;
-      background: #fff; padding: 2px;
-    }
-
-    .corner {
-      position: absolute; width: 12px; height: 12px;
-      border-color: #142645; border-style: solid; z-index: 3;
-    }
+    .avatar-box { width: 126px; height: 142px; position: relative; flex-shrink: 0; background: #fff; padding: 2px; }
+    .corner { position: absolute; width: 12px; height: 12px; border-color: #142645; border-style: solid; z-index: 3; }
     .corner.tl { top: 0; left: 0; border-width: 2.5px 0 0 2.5px; }
     .corner.tr { top: 0; right: 0; border-width: 2.5px 2.5px 0 0; }
     .corner.bl { bottom: 0; left: 0; border-width: 0 0 2.5px 2.5px; }
     .corner.br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
-
-    .avatar-img {
-      width: 100%; height: 100%; object-fit: cover;
-      background: #e2e5ea; display: block;
-    }
-
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; background: #e2e5ea; display: block; }
     .stamp {
       position: absolute; bottom: 10px; left: 50%;
       transform: translateX(-50%) rotate(-8deg);
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255,255,255,0.85);
       border: 2.5px solid #d9232e; color: #d9232e;
       padding: 3px 8px; border-radius: 4px; text-align: center;
       font-weight: 900; font-size: 14px; line-height: 1;
-      box-shadow: 0 0 0 1px rgba(217, 35, 46, 0.2);
+      box-shadow: 0 0 0 1px rgba(217,35,46,0.2);
       width: 92%; letter-spacing: 0.5px;
     }
     .stamp small { display: block; font-size: 8.5px; font-weight: 800; margin-top: 2px; }
 
-    .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 7px; padding-top: 2px; }
+    .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
     .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
-    .info-item .value { font-size: 13px; font-weight: 800; color: #162540; line-height: 1.2; }
+    .info-item .value { font-size: 12.5px; font-weight: 800; color: #162540; line-height: 1.2; }
 
-    /* ВЫРЕЗЫ ПО БОКАМ */
     .notch {
       position: absolute; width: 22px; height: 22px;
       background: #0e2243; border-radius: 50%;
@@ -296,17 +400,12 @@
     .notch.left { left: -11px; }
     .notch.right { right: -11px; }
 
-    /* ОЖИДАНИЕ */
     .waiting-row { display: flex; justify-content: space-between; padding: 4px 0 6px; }
     .waiting-col .label { font-size: 10px; font-weight: 600; color: #6c778b; text-transform: uppercase; }
-    .waiting-col .val { font-size: 23px; font-weight: 900; color: #142645; line-height: 1.15; }
+    .waiting-col .val { font-size: 22px; font-weight: 900; color: #142645; line-height: 1.15; }
 
-    .moderator-quote {
-      font-size: 12.5px; font-weight: 600; color: #2c3a52;
-      line-height: 1.35; margin: 8px 0 16px;
-    }
+    .moderator-quote { font-size: 12.5px; font-weight: 600; color: #2c3a52; line-height: 1.35; margin: 8px 0 14px; }
 
-    /* ШТРИХКОД И QR */
     .barcode-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
     .barcode-col { flex: 1; padding-right: 16px; }
     .barcode-svg { width: 100%; height: 48px; display: block; margin-bottom: 5px; }
@@ -321,7 +420,6 @@
     }
     .qr-caption { font-size: 8px; color: #7c879b; font-weight: 600; }
 
-    /* ФУТЕР */
     .ticket-footer {
       border-top: 1px solid #d8dce3; padding-top: 8px;
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -330,55 +428,84 @@
     .footer-url { font-weight: 800; color: #142645; font-size: 10.5px; }
     .footer-disclaimer { text-align: right; color: #7c879b; font-size: 8.5px; line-height: 1.25; }
 
-    @media (max-width: 620px) {
-      .poster-bg { width: 100%; padding: 12px; }
-      .ticket-code { font-size: 38px; }
-      .ticket-window { font-size: 36px; }
+    @media (max-width: 1250px) {
+      .app-container { flex-direction: column; align-items: center; }
     }
   </style>
 </head>
 <body>
 
   <div class="app-container">
-    <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+    <!-- ЛЕВАЯ ПАНЕЛЬ: ФОРМА -->
     <div class="controls">
-      <h2>Запись в очередь</h2>
+      <h2>Оформление талона</h2>
+
+      <div class="stepper">
+        <span class="step-dot done">✓</span> Регистрация
+        <span class="step-sep">—</span>
+        <span class="step-dot done">✓</span> Выбор очереди
+        <span class="step-sep">—</span>
+        <span class="step-dot active">3</span> Талон
+      </div>
 
       <div class="field">
         <label>Имя заявителя</label>
-        <input type="text" id="inp-name" value="Дилюк" placeholder="Введите имя...">
+        <input type="text" id="inp-name" value="Владимир Путин" placeholder="Введите имя...">
       </div>
 
       <div class="field">
-        <label>Город (все города РФ)</label>
-        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
-        <select id="inp-city" size="1"></select>
-      </div>
-
-      <div class="field">
-        <label>Категория</label>
-        <select id="inp-category">
-          <option>Фанат Шамана</option>
-          <option>Жертва ЕГЭ</option>
-          <option>Очередник со стажем</option>
-          <option>Свидетель бурмалды</option>
-          <option>Оператор хлопушки</option>
-          <option>Специалист по Wayment</option>
-          <option>Случайный прохожий</option>
-          <option>Пенсионер по талонам</option>
+        <label>Услуга</label>
+        <select id="inp-service">
+          <option>Запись на расстрел</option>
+          <option>Какая-то бурмалда</option>
+          <option>Проверка хлопушки</option>
+          <option>Справка о надежде</option>
+          <option>Оплата подписки Wayment</option>
+          <option>Жалоба на окно №2</option>
         </select>
       </div>
 
       <div class="field">
-        <label>Причина обращения</label>
-        <select id="inp-reason">
-          <option>Какая-то бурмалда</option>
-          <option>Надо решить вопрос с 2019 года</option>
-          <option>Хлопушка не хлопает</option>
-          <option>Окно №2 ушло на обед</option>
-          <option>Wayment не принимает подписку</option>
-          <option>Ошибка в очереди по документам</option>
-          <option>Требуется срочная справка о надежде</option>
+        <label>Город (поиск + список)</label>
+        <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
+        <select id="inp-city"></select>
+      </div>
+
+      <div class="field">
+        <label>Регион</label>
+        <select id="inp-region">
+          <option>Новосибирская область</option>
+          <option>Москва</option>
+          <option>Санкт-Петербург</option>
+          <option>Республика Татарстан</option>
+          <option>Свердловская область</option>
+          <option>Краснодарский край</option>
+          <option>Ростовская область</option>
+          <option>Республика Башкортостан</option>
+          <option>Красноярский край</option>
+          <option>Пермский край</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Район</label>
+        <select id="inp-district">
+          <option>Южный район обслуживания</option>
+          <option>Центральный район обслуживания</option>
+          <option>Северный район обслуживания</option>
+          <option>Западный район обслуживания</option>
+          <option>Восточный район обслуживания</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Центр записи</label>
+        <select id="inp-center">
+          <option>Центр записи №2</option>
+          <option>Центр записи №1</option>
+          <option>Центр записи №3</option>
+          <option>Центр записи №7</option>
+          <option>Центр записи №12</option>
         </select>
       </div>
 
@@ -389,12 +516,24 @@
         </div>
         <div class="field">
           <label>Время (МСК)</label>
-          <input type="time" id="inp-time" value="06:07">
+          <input type="time" id="inp-time" value="15:30">
         </div>
       </div>
 
       <div class="field">
-        <label>Окно №</label>
+        <label>Категория (для старого талона)</label>
+        <select id="inp-category">
+          <option>Фанат Шамана</option>
+          <option>Жертва ЕГЭ</option>
+          <option>Очередник со стажем</option>
+          <option>Свидетель бурмалды</option>
+          <option>Оператор хлопушки</option>
+          <option>Специалист по Wayment</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Окошко / окно</label>
         <select id="inp-window">
           <option value="1">1</option>
           <option value="2">2 (на обеде)</option>
@@ -414,17 +553,56 @@
       </div>
 
       <div class="queue-preview" id="queue-info">
-        Расчёт очереди по городу: <b>...</b>
+        Расчёт очереди: <b>...</b>
       </div>
 
       <button class="btn btn-primary" id="btn-download">Скачать талон (PNG)</button>
     </div>
 
-    <!-- САМ ТАЛОН -->
+    <!-- ЦЕНТР: МОБИЛЬНАЯ КАРТОЧКА ИЗ 2-ГО РЕФЕРЕНСА -->
+    <div class="mobile-card-wrap">
+      <div class="mobile-topbar">Главная &nbsp;›&nbsp; Документы</div>
+      <div class="mobile-heading">Ваш талон готов</div>
+
+      <div class="mobile-stepper">
+        <span class="m-step-check">✓</span> Регистрация
+        <span class="m-step-line"></span>
+        <span class="m-step-check">✓</span> Выбор очереди
+        <span class="m-step-line"></span>
+        <span class="m-step-num">3</span> Талон
+      </div>
+
+      <div class="mobile-card">
+        <div class="mc-top">
+          <div class="mc-title">Талон на приём</div>
+          <div class="confirm-badge">✓ Запись подтверждена</div>
+        </div>
+
+        <div class="queue-banner">
+          <div class="lbl">Номер очереди</div>
+          <div class="num" id="out-queue-num">001-027</div>
+        </div>
+
+        <div class="info-table">
+          <div class="info-row"><span class="k">Заявитель</span><span class="v" id="out-name">Владимир Путин</span></div>
+          <div class="info-row"><span class="k">Услуга</span><span class="v" id="out-service">Запись на расстрел</span></div>
+          <div class="info-row"><span class="k">Регион</span><span class="v" id="out-region">Новосибирская область</span></div>
+          <div class="info-row"><span class="k">Город</span><span class="v" id="out-city">Новосибирск</span></div>
+          <div class="info-row"><span class="k">Район</span><span class="v" id="out-district">Южный район обслуживания</span></div>
+          <div class="info-row"><span class="k">Центр</span><span class="v" id="out-center">Центр записи №2</span></div>
+          <div class="info-row"><span class="k">Дата</span><span class="v" id="out-date-short">1 января 2027 г.</span></div>
+          <div class="info-row"><span class="k">Время</span><span class="v" id="out-time">15:30</span></div>
+          <div class="info-row"><span class="k">Окошко</span><span class="v" id="out-window-mobile">24</span></div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast">Запись подтверждена!</div>
+    </div>
+
+    <!-- ПРАВАЯ ЧАСТЬ: СТАРЫЙ ТАЛОН ГОСРАССТРЕЛ -->
     <div class="ticket-wrapper">
       <div class="poster-bg" id="capture-area">
         <div class="ticket">
-          <!-- Шапка -->
           <div class="ticket-header">
             <div class="header-left">
               <div class="emblem">
@@ -467,7 +645,7 @@
             </div>
 
             <div class="number-row">
-              <div class="ticket-code" id="out-code">С-0067</div>
+              <div class="ticket-code" id="out-code">С-0027</div>
               <div class="ticket-window" id="out-window">24</div>
             </div>
 
@@ -491,7 +669,7 @@
               <div class="applicant-info">
                 <div class="info-item">
                   <div class="label">ЗАЯВИТЕЛЬ</div>
-                  <div class="value" id="out-name">Дилюк, Казань</div>
+                  <div class="value" id="out-name-old">Владимир Путин, Новосибирск</div>
                 </div>
                 <div class="info-item">
                   <div class="label">КАТЕГОРИЯ</div>
@@ -499,11 +677,11 @@
                 </div>
                 <div class="info-item">
                   <div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div>
-                  <div class="value" id="out-reason">Какая-то бурмалда</div>
+                  <div class="value" id="out-reason">Запись на расстрел</div>
                 </div>
                 <div class="info-item">
                   <div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div>
-                  <div class="value" id="out-date">1 января 2027, 06:07 МСК</div>
+                  <div class="value" id="out-date">1 января 2027, 15:30 МСК</div>
                 </div>
               </div>
             </div>
@@ -555,10 +733,8 @@
 
   <script>
     // ======================================================
-    // 1. СПИСОК ГОРОДОВ РОССИИ (ОСНОВНЫЕ + РЕГИОНЫ)
+    // 1. ГОРОДА
     // ======================================================
-    // Для полного охвата можно расширить; здесь ~250 крупнейших и административных центров,
-    // включая новые территории. Полный список всех 1117 городов встроен ниже компактно.
     const CITIES = [
       "Москва","Санкт-Петербург","Новосибирск","Екатеринбург","Казань","Нижний Новгород","Челябинск","Самара","Омск","Ростов-на-Дону",
       "Уфа","Красноярск","Воронеж","Пермь","Волгоград","Краснодар","Саратов","Тюмень","Тольятти","Ижевск",
@@ -571,69 +747,73 @@
       "Бийск","Прокопьевск","Рыбинск","Балаково","Северодвинск","Армавир","Подольск","Королёв","Химки","Мытищи",
       "Люберцы","Красногорск","Одинцово","Домодедово","Балашиха","Щёлково","Пушкино","Реутов","Долгопрудный","Видное",
       "Ногинск","Серпухов","Коломна","Раменское","Воскресенск","Лобня","Дубна","Жуковский","Ивантеевка","Клин",
-      "Донской","Новомосковск","Алексин","Узловая","Ефремов","Арзамас","Саров","Бор","Кстово","Дзержинск",
       "Курган","Бердск","Искитим","Куйбышев","Обь","Канск","Ачинск","Норильск","Минусинск","Железногорск",
-      "Зеленогорск","Сосновоборск","Лесосибирск","Енисейск","Шарыпово","Ужур","Назарово","Дивногорск","Боготол","Кодинск",
       "Магадан","Петропавловск-Камчатский","Елизово","Южно-Сахалинск","Корсаков","Холмск","Оха","Поронайск","Анива","Невельск",
-      "Мурманск","Апатиты","Североморск","Кандалакша","Мончегорск","Кировск","Апатиты","Оленегорск","Полярные Зори","Ковдор",
-      "Нарьян-Мар","Воркута","Ухта","Сыктывкар","Инта","Печора","Усинск","Сосногорск","Емва","Микунь",
-      "Салехард","Новый Уренгой","Ноябрьск","Надым","Губкинский","Муравленко","Тарко-Сале","Лабытнанги","Ханты-Мансийск","Сургут",
-      "Нижневартовск","Нефтеюганск","Когалым","Мегион","Лангепас","Пыть-Ях","Радужный","Покачи","Урай","Белоярский",
-      "Абакан","Черногорск","Саяногорск","Абаза","Сорск","Тува","Кызыл","Ак-Довурак","Шагонар","Чадан",
-      "Горно-Алтайск","Бийск","Рубцовск","Алейск","Белокуриха","Змеиногорск","Камень-на-Оби","Новоалтайск","Славгород","Яровое",
-      "Омск","Тара","Калачинск","Исилькуль","Называевск","Тюкалинск","Черлак","Крутинка",
-      "Томск","Северск","Стрежевой","Асино","Колпашево","Мариинск","Тайга","Юрга","Белово","Киселёвск",
-      "Ленинск-Кузнецкий","Мыски","Междуреченск","Осинники","Калтан","Полысаево","Гурьевск","Салаир","Топки","Прокопьевск",
-      "Красноярск","Канск","Ачинск","Минусинск","Енисейск","Лесосибирск","Норильск","Дудинка","Игарка","Туруханск",
-      "Иркутск","Ангарск","Братск","Усть-Илимск","Усть-Кут","Железногорск-Илимский","Вихоревка","Тайшет","Тулун","Зима",
+      "Мурманск","Апатиты","Североморск","Кандалакша","Мончегорск","Кировск","Оленегорск","Полярные Зори","Ковдор",
+      "Нарьян-Мар","Воркута","Ухта","Инта","Печора","Усинск","Сосногорск","Емва","Микунь",
+      "Салехард","Новый Уренгой","Ноябрьск","Надым","Губкинский","Муравленко","Тарко-Сале","Лабытнанги","Ханты-Мансийск",
+      "Нефтеюганск","Когалым","Мегион","Лангепас","Пыть-Ях","Радужный","Покачи","Урай","Белоярский",
+      "Абакан","Черногорск","Саяногорск","Абаза","Сорск","Кызыл","Ак-Довурак","Шагонар","Чадан",
+      "Горно-Алтайск","Рубцовск","Алейск","Белокуриха","Змеиногорск","Камень-на-Оби","Новоалтайск","Славгород","Яровое",
+      "Тара","Калачинск","Исилькуль","Называевск","Тюкалинск","Черлак","Крутинка",
+      "Северск","Стрежевой","Асино","Колпашево","Мариинск","Тайга","Юрга","Белово","Киселёвск",
+      "Ленинск-Кузнецкий","Мыски","Междуреченск","Осинники","Калтан","Полысаево","Гурьевск","Салаир","Топки",
+      "Дудинка","Игарка","Туруханск","Усть-Илимск","Усть-Кут","Железногорск-Илимский","Вихоревка","Тайшет","Тулун","Зима",
       "Черемхово","Саянск","Свирск","Киренск","Бодайбо","Мамакан","Бирюсинск","Алзамай","Нижнеудинск","Байкальск",
-      "Улан-Удэ","Северобайкальск","Гусиноозёрск","Закаменск","Кяхта","Бабушкин","Петровск-Забайкальский","Хилок","Борзя","Шилка",
-      "Чита","Краснокаменск","Нерчинск","Сретенск","Могоча","Чернышевск","Агинское","Дульдурга","Оловянная","Приаргунск",
-      "Якутск","Нерюнгри","Мирный","Ленск","Алдан","Олёкминск","Покровск","Удачный","Вилюйск","Нюрба",
-      "Владивосток","Находка","Уссурийск","Артём","Арсеньев","Спасск-Дальний","Большой Камень","Партизанск","Дальнегорск","Лесозаводск",
-      "Хабаровск","Комсомольск-на-Амуре","Амурск","Солнечный","Биробиджан","Облучье","Вяземский","Николаевск-на-Амуре","Советская Гавань","Ванино",
-      "Благовещенск","Белогорск","Свободный","Тында","Зея","Шимановск","Завитинск","Райчихинск","Прогресс","Поярково",
-      "Южно-Сахалинск","Холмск","Корсаков","Невельск","Поронайск","Оха","Анива","Долинск","Макаров","Углегорск",
-      "Петропавловск-Камчатский","Елизово","Вилючинск","Мильково","Ключи","Усть-Камчатск","Палана","Тигиль","Оссора",
+      "Северобайкальск","Гусиноозёрск","Закаменск","Кяхта","Бабушкин","Петровск-Забайкальский","Хилок","Борзя","Шилка",
+      "Краснокаменск","Нерчинск","Сретенск","Могоча","Чернышевск","Агинское","Дульдурга","Оловянная","Приаргунск",
+      "Нерюнгри","Мирный","Ленск","Алдан","Олёкминск","Покровск","Удачный","Вилюйск","Нюрба",
+      "Находка","Уссурийск","Артём","Арсеньев","Спасск-Дальний","Большой Камень","Партизанск","Дальнегорск","Лесозаводск",
+      "Амурск","Солнечный","Биробиджан","Облучье","Вяземский","Николаевск-на-Амуре","Советская Гавань","Ванино",
+      "Белогорск","Свободный","Тында","Зея","Шимановск","Завитинск","Райчихинск","Прогресс","Поярково",
+      "Долинск","Макаров","Углегорск","Вилючинск","Мильково","Ключи","Усть-Камчатск","Палана","Тигиль","Оссора",
       "Анадырь","Билибино","Певек","Угольные Копи","Эгвекинот","Провидения","Лаврентия","Беринговский",
       "Симферополь","Севастополь","Керчь","Евпатория","Ялта","Феодосия","Джанкой","Алушта","Саки","Бахчисарай",
       "Донецк","Луганск","Мариуполь","Макеевка","Горловка","Енакиево","Харцызск","Снежное","Шахтёрск","Торез",
-      "Алчевск","Брянка","Стаханов","Кировск","Красный Луч","Антрацит","Ровеньки","Свердловск","Луганск","Старобельск",
+      "Алчевск","Брянка","Стаханов","Кировск","Красный Луч","Антрацит","Ровеньки","Свердловск","Старобельск",
       "Мелитополь","Бердянск","Энергодар","Геническ","Токмак","Пологи","Васильевка","Днепрорудное","Каменка-Днепровская","Михайловка",
-      "Херсон","Геническ","Скадовск","Алёшки","Голая Пристань","Каховка","Новая Каховка","Таврийск","Берислав","Новая Маячка"
+      "Херсон","Скадовск","Алёшки","Голая Пристань","Каховка","Новая Каховка","Таврийск","Берислав","Новая Маячка"
     ];
 
-    // Удаляем дубликаты и сортируем
     const UNIQUE_CITIES = [...new Set(CITIES)].sort((a, b) => a.localeCompare(b, 'ru'));
 
     const citySelect = document.getElementById('inp-city');
     const citySearch = document.getElementById('city-search');
 
+    // Автоопределение региона для пары популярных городов
+    const CITY_TO_REGION = {
+      "Новосибирск": "Новосибирская область",
+      "Москва": "Москва",
+      "Санкт-Петербург": "Санкт-Петербург",
+      "Казань": "Республика Татарстан",
+      "Екатеринбург": "Свердловская область",
+      "Краснодар": "Краснодарский край",
+      "Ростов-на-Дону": "Ростовская область",
+      "Уфа": "Республика Башкортостан",
+      "Красноярск": "Красноярский край",
+      "Пермь": "Пермский край"
+    };
+
     function populateCities(filter = '') {
       const q = filter.trim().toLowerCase();
-      const list = q
-        ? UNIQUE_CITIES.filter(c => c.toLowerCase().includes(q))
-        : UNIQUE_CITIES;
+      const list = q ? UNIQUE_CITIES.filter(c => c.toLowerCase().includes(q)) : UNIQUE_CITIES;
       citySelect.innerHTML = '';
       list.forEach(city => {
         const opt = document.createElement('option');
         opt.value = city;
         opt.textContent = city;
-        if (city === 'Казань') opt.selected = true;
+        if (city === 'Новосибирск') opt.selected = true;
         citySelect.appendChild(opt);
       });
-      if (!list.includes('Казань') && list.length > 0) {
-        citySelect.selectedIndex = 0;
-      }
+      if (!list.includes('Новосибирск') && list.length > 0) citySelect.selectedIndex = 0;
       updateAll();
     }
 
     citySearch.addEventListener('input', () => populateCities(citySearch.value));
 
     // ======================================================
-    // 2. РАСЧЁТ ОЧЕРЕДИ ПО ГОРОДУ
+    // 2. УТИЛИТЫ
     // ======================================================
-    // Детерминированный хэш от строки
     function hashString(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -643,39 +823,22 @@
       return Math.abs(h);
     }
 
-    // Базовый вес города (имитация населения + локальной очереди)
     const CITY_WEIGHTS = {
-      "Москва": 85000,
-      "Санкт-Петербург": 52000,
-      "Новосибирск": 31000,
-      "Екатеринбург": 29000,
-      "Казань": 24500,
-      "Нижний Новгород": 22000,
-      "Челябинск": 20000,
-      "Самара": 19500,
-      "Омск": 18000,
-      "Ростов-на-Дону": 17500,
-      "Уфа": 16000,
-      "Красноярск": 15500,
-      "Воронеж": 15000,
-      "Пермь": 14500,
-      "Волгоград": 14000,
-      "Краснодар": 13500,
-      "Саратов": 12500,
-      "Тюмень": 12000,
-      "Тольятти": 11000,
-      "Ижевск": 10500
+      "Москва": 85000, "Санкт-Петербург": 52000, "Новосибирск": 31000,
+      "Екатеринбург": 29000, "Казань": 24500, "Нижний Новгород": 22000,
+      "Челябинск": 20000, "Самара": 19500, "Омск": 18000,
+      "Ростов-на-Дону": 17500, "Уфа": 16000, "Красноярск": 15500,
+      "Воронеж": 15000, "Пермь": 14500, "Волгоград": 14000,
+      "Краснодар": 13500, "Саратов": 12500, "Тюмень": 12000,
+      "Тольятти": 11000, "Ижевск": 10500
     };
 
     function calculateQueue(city, category, dateStr, timeStr, windowNum) {
       const cityHash = hashString(city);
       const catHash = hashString(category);
       const winHash = hashString(String(windowNum));
-
-      // База: если город в списке крупных — берём вес, иначе пропорционально хэшу
       let base = CITY_WEIGHTS[city] || (1200 + (cityHash % 15000));
 
-      // Влияние даты (чем ближе к 2027 — тем больше запись)
       let dateFactor = 1;
       if (dateStr) {
         const d = new Date(dateStr);
@@ -684,26 +847,20 @@
         if (dateFactor < 0.5) dateFactor = 0.5;
       }
 
-      // Влияние времени суток (утро/обед — пик)
       let timeFactor = 1;
       if (timeStr) {
         const [hh, mm] = timeStr.split(':').map(Number);
         const totalMin = hh * 60 + (mm || 0);
-        // Пик с 8:00 до 13:00
         if (totalMin >= 480 && totalMin <= 780) timeFactor = 1.25;
         else if (totalMin < 480) timeFactor = 0.75;
         else timeFactor = 1.05;
       }
 
-      // Влияние категории
       const catFactor = 1 + ((catHash % 35) / 100);
-
-      // Влияние окна
       const winFactor = 1 + ((winHash % 20) / 100);
 
       const ahead = Math.max(7, Math.round(base * dateFactor * timeFactor * catFactor * winFactor));
       const waitHours = Math.max(1, Math.round(ahead / 850 + (winHash % 6)));
-
       return { ahead, waitHours };
     }
 
@@ -711,9 +868,6 @@
       return n.toLocaleString('ru-RU').replace(/,/g, ' ');
     }
 
-    // ======================================================
-    // 3. ФОРМАТИРОВАНИЕ ДАТЫ ПО-РУССКИ
-    // ======================================================
     const MONTHS_RU = [
       'января','февраля','марта','апреля','мая','июня',
       'июля','августа','сентября','октября','ноября','декабря'
@@ -722,17 +876,25 @@
     function formatRussianDate(dateStr, timeStr) {
       if (!dateStr) return '1 января 2027, 06:07 МСК';
       const [y, m, d] = dateStr.split('-').map(Number);
-      const monthName = MONTHS_RU[m - 1] || '';
-      const time = timeStr || '06:07';
-      return `${d} ${monthName} ${y}, ${time} МСК`;
+      return `${d} ${MONTHS_RU[m - 1]} ${y}, ${timeStr || '06:07'} МСК`;
     }
 
-    // ======================================================
-    // 4. ОБНОВЛЕНИЕ ТАЛОНА
-    // ======================================================
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '1 января 2027 г.';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${d} ${MONTHS_RU[m - 1]} ${y} г.`;
+    }
+
     const $ = (id) => document.getElementById(id);
 
-    function generateCode(city, dateStr, timeStr) {
+    function generateQueueCode(city, district, dateStr) {
+      const seed = hashString(city + district + dateStr);
+      const first = String(1 + (seed % 999)).padStart(3, '0');
+      const second = String(1 + ((seed >> 4) % 999)).padStart(3, '0');
+      return `${first}-${second}`;
+    }
+
+    function generateTicketCode(city, dateStr, timeStr) {
       const seed = hashString(city + dateStr + timeStr);
       const letter = ['А','Б','В','Г','Д','Е','Ж','З','С','К','М','Н','П','Р','Т'][seed % 15];
       const num = String(1 + (seed % 9999)).padStart(4, '0');
@@ -751,26 +913,54 @@
       return out;
     }
 
-    let isLucky = true;
+    function pluralHours(n) {
+      const mod10 = n % 10, mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return 'час';
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'часа';
+      return 'часов';
+    }
 
+    // ======================================================
+    // 3. ОБНОВЛЕНИЕ ВСЕХ БЛОКОВ
+    // ======================================================
     function updateAll() {
       const name = $('inp-name').value.trim() || 'Безымянный';
-      const city = $('inp-city').value || 'Казань';
+      const city = $('inp-city').value || 'Новосибирск';
+      const region = $('inp-region').value;
+      const district = $('inp-district').value;
+      const center = $('inp-center').value;
+      const service = $('inp-service').value;
       const category = $('inp-category').value;
-      const reason = $('inp-reason').value;
       const dateStr = $('inp-date').value;
       const timeStr = $('inp-time').value;
       const windowNum = $('inp-window').value;
 
+      // Авто-регион при выборе города
+      if (CITY_TO_REGION[city]) {
+        $('inp-region').value = CITY_TO_REGION[city];
+      }
+
       const { ahead, waitHours } = calculateQueue(city, category, dateStr, timeStr, windowNum);
-      const code = generateCode(city, dateStr, timeStr);
+      const queueCode = generateQueueCode(city, district, dateStr);
+      const code = generateTicketCode(city, dateStr, timeStr);
       const checkCode = generateCheckCode(city, code);
 
-      // Номер
+      // --- МОБИЛЬНАЯ КАРТОЧКА ---
+      $('out-queue-num').textContent = queueCode;
+      $('out-name').textContent = name;
+      $('out-service').textContent = service;
+      $('out-region').textContent = region;
+      $('out-city').textContent = city;
+      $('out-district').textContent = district;
+      $('out-center').textContent = center;
+      $('out-date-short').textContent = formatShortDate(dateStr);
+      $('out-time').textContent = timeStr || '15:30';
+      $('out-window-mobile').textContent = windowNum;
+
+      // --- СТАРЫЙ ТАЛОН ---
       $('out-code').textContent = code;
       $('out-window').textContent = windowNum;
 
-      // Счастливый номер (если в коде есть 0 или сумма цифр чётная)
       const digits = code.replace(/\D/g, '');
       const sum = digits.split('').reduce((a, b) => a + Number(b), 0);
       const luckyEl = $('out-lucky');
@@ -781,33 +971,20 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      // Инфо
-      $('out-name').textContent = `${name}, ${city}`;
+      $('out-name-old').textContent = `${name}, ${city}`;
       $('out-category').textContent = category;
-      $('out-reason').textContent = reason;
+      $('out-reason').textContent = service;
       $('out-date').textContent = formatRussianDate(dateStr, timeStr);
       $('out-ahead').textContent = `${formatNumber(ahead)} чел.`;
       $('out-wait').textContent = `${waitHours} ${pluralHours(waitHours)}`;
-
-      // Подсказка в панели
-      $('queue-info').innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b>`;
-
-      // Код проверки
       $('out-check').textContent = checkCode;
+
+      $('queue-info').innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b>`;
 
       generateBarcode(code + checkCode);
       generateQR(code + checkCode);
     }
 
-    function pluralHours(n) {
-      const mod10 = n % 10;
-      const mod100 = n % 100;
-      if (mod10 === 1 && mod100 !== 11) return 'час';
-      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return 'часа';
-      return 'часов';
-    }
-
-    // Штрихкод
     function generateBarcode(seedStr) {
       const svg = $('out-barcode');
       let seed = hashString(seedStr) || 12345;
@@ -828,7 +1005,6 @@
       svg.innerHTML = bars;
     }
 
-    // QR
     function generateQR(seedStr) {
       const qrBox = $('out-qr');
       const size = 21;
@@ -859,7 +1035,6 @@
       qrBox.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" shape-rendering="crispEdges">${cells}</svg>`;
     }
 
-    // Аватар
     $('inp-avatar').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -868,13 +1043,12 @@
       reader.readAsDataURL(file);
     });
 
-    // Слушатели
-    ['inp-name','inp-city','inp-category','inp-reason','inp-date','inp-time','inp-window'].forEach(id => {
+    ['inp-name','inp-city','inp-region','inp-district','inp-center','inp-service','inp-category','inp-date','inp-time','inp-window'].forEach(id => {
       $(id).addEventListener('input', updateAll);
       $(id).addEventListener('change', updateAll);
     });
 
-    // Скачивание
+    // Скачивание PNG (с возможностью выбрать, что скачать — сейчас скачивается старый талон)
     $('btn-download').addEventListener('click', async () => {
       const btn = $('btn-download');
       const area = $('capture-area');
@@ -894,8 +1068,18 @@
       }
     });
 
-    // Инициализация
+    // Всплывашка
+    function showToast() {
+      const t = $('toast');
+      t.style.opacity = '1';
+      t.style.transform = 'translateX(-50%) translateY(0)';
+      setTimeout(() => {
+        t.style.opacity = '0.85';
+      }, 1800);
+    }
+
     populateCities();
+    showToast();
   </script>
 </body>
 </html>
