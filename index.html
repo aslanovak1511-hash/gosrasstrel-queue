@@ -173,6 +173,15 @@
     .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
     .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
     .info-item .value { font-size: 12.5px; font-weight: 800; color: #162540; line-height: 1.2; }
+    .official-name {
+      font-size: 12.5px; font-weight: 900; color: #102447;
+      margin-bottom: 2px;
+    }
+    .owner-line {
+      font-size: 11.5px; font-weight: 700; color: #435372;
+      border-top: 1px solid #d5dbe5;
+      padding-top: 3px;
+    }
     .notch {
       position: absolute; width: 22px; height: 22px; background: #0e2243; border-radius: 50%;
       top: 50%; transform: translateY(-50%); z-index: 5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
@@ -213,9 +222,13 @@
       <div class="step" id="st-3"><span class="step-num" id="sn-3">3</span> Талон</div>
     </div>
 
-    <!-- ШАГ 1: только телефон, почта, фото -->
+    <!-- ШАГ 1 -->
     <div class="panel active" id="panel-1">
       <h2>Шаг 1. Регистрация</h2>
+      <div class="field">
+        <label>ФИО владельца талона</label>
+        <input type="text" id="inp-name" value="Дилюк Рагнвиндр" placeholder="Введите ФИО...">
+      </div>
       <div class="field">
         <label>Телефон</label>
         <input type="tel" id="inp-phone" value="+7 (900) 000-00-00" placeholder="+7 ...">
@@ -388,7 +401,8 @@
                 <div class="applicant-info">
                   <div class="info-item">
                     <div class="label">ЗАЯВИТЕЛЬ</div>
-                    <div class="value" id="out-name">В.В. Путин, Казань</div>
+                    <div class="official-name" id="out-official">В.В. Путин</div>
+                    <div class="owner-line" id="out-owner">Дилюк Рагвиндр, Казань</div>
                   </div>
                   <div class="info-item"><div class="label">КАТЕГОРИЯ</div><div class="value" id="out-category">Фанат Шамана</div></div>
                   <div class="info-item"><div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div><div class="value" id="out-reason">Какая-то бурмалда</div></div>
@@ -597,6 +611,7 @@
     citySearch.addEventListener('input', () => populateCities(citySearch.value));
 
     function updateAll() {
+      const ownerName = $('inp-name').value.trim() || 'Безымянный';
       const city = $('inp-city').value || 'Казань';
       const reason = $('inp-reason').value;
       const category = $('inp-category').value;
@@ -623,8 +638,9 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      // Заявитель жёстко зашит
-      $('out-name').textContent = `В.В. Путин, ${city}`;
+      // Сверху — жёстко В.В. Путин, ниже — ФИО и город владельца
+      $('out-official').textContent = 'В.В. Путин';
+      $('out-owner').textContent = `${ownerName}, ${city}`;
       $('out-category').textContent = category;
       $('out-reason').textContent = reason;
       $('out-date').textContent = formatRussianDate(dateStr, timeStr);
@@ -710,7 +726,7 @@
       reader.readAsDataURL(file);
     });
 
-    ['inp-city','inp-reason','inp-category','inp-date','inp-time','inp-window','inp-benefit','inp-place'].forEach(id => {
+    ['inp-name','inp-city','inp-reason','inp-category','inp-date','inp-time','inp-window','inp-benefit','inp-place'].forEach(id => {
       const el = $(id);
       if (!el) return;
       el.addEventListener('input', updateAll);
