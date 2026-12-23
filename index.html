@@ -7,366 +7,163 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Inter', sans-serif;
       background: #0b1c3a radial-gradient(circle at 50% 0%, #16325c 0%, #071326 100%);
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 30px 15px;
-      gap: 30px;
+      color: #fff; min-height: 100vh; padding: 24px 14px 60px;
     }
+    .app { max-width: 760px; margin: 0 auto; }
 
-    .app-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 40px;
-      max-width: 1220px;
-      width: 100%;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    /* ПАНЕЛЬ УПРАВЛЕНИЯ */
-    .controls {
-      background: rgba(15, 32, 63, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 24px;
-      width: 410px;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-      backdrop-filter: blur(10px);
-    }
-
-    .controls h2 {
-      font-size: 18px;
-      margin-bottom: 14px;
-      color: #7fb3ff;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding-bottom: 10px;
-    }
-
-    /* СТЕППЕР В ПАНЕЛИ */
+    /* СТЕППЕР */
     .stepper {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 16px;
-      font-size: 11px;
-      color: #8faad6;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin-bottom: 24px; font-size: 12px; color: #8faad6; font-weight: 700;
       flex-wrap: wrap;
     }
-    .step-dot {
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: #21467c;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      color: #dce9ff;
-      font-size: 10px;
+    .step {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
     }
-    .step-dot.active { background: #102447; color: #fff; border: 1.5px solid #7fb3ff; }
-    .step-dot.done { background: #1f8a4c; color: #fff; }
-    .step-sep { color: #3a5a8c; }
+    .step.active { background: rgba(255,59,59,0.18); border-color: rgba(255,59,59,0.55); color: #fff; }
+    .step.done { background: rgba(31,138,76,0.18); border-color: rgba(31,138,76,0.55); color: #baf5d0; }
+    .step-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #21467c; color: #fff; font-size: 11px; font-weight: 900;
+    }
+    .step.active .step-num { background: #ff3b3b; }
+    .step.done .step-num { background: #1f8a4c; }
+    .sep { color: #3a5a8c; }
 
-    .field { margin-bottom: 12px; }
+    /* ПАНЕЛЬ ШАГА */
+    .panel {
+      background: rgba(15,32,63,0.88);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      display: none;
+    }
+    .panel.active { display: block; }
+    .panel h2 {
+      font-size: 19px; color: #7fb3ff; margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;
+    }
 
+    .field { margin-bottom: 13px; }
     .field label {
-      display: block;
-      font-size: 11px;
-      color: #9ab4d9;
-      margin-bottom: 5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      display: block; font-size: 11px; color: #9ab4d9;
+      margin-bottom: 5px; font-weight: 700; text-transform: uppercase;
     }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 8px;
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
       border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(5, 15, 35, 0.75);
-      color: #fff;
-      font-size: 13.5px;
-      font-family: 'Inter', sans-serif;
-      outline: none;
+      background: rgba(5,15,35,0.78); color: #fff;
+      font-size: 14px; font-family: 'Inter', sans-serif; outline: none;
     }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: #4d9bff;
-      box-shadow: 0 0 0 2px rgba(77,155,255,0.2);
-    }
-
+    .field input:focus, .field select:focus { border-color: #4d9bff; }
     .field select option { background: #0d2042; color: #fff; }
-
     .field input[type="file"] { padding: 6px; font-size: 12px; }
-    .field input[type="date"],
-    .field input[type="time"] { color-scheme: dark; }
-
+    .field input[type="date"], .field input[type="time"] { color-scheme: dark; }
     .row { display: flex; gap: 10px; }
     .row .field { flex: 1; }
 
-    .queue-preview {
-      background: rgba(255, 59, 59, 0.12);
-      border: 1px solid rgba(255, 59, 59, 0.35);
+    .benefit-hint {
+      background: rgba(31,138,76,0.14);
+      border: 1px solid rgba(31,138,76,0.45);
       border-radius: 8px;
       padding: 8px 11px;
       font-size: 12px;
-      color: #ffb3b3;
-      margin-bottom: 12px;
-      line-height: 1.4;
+      color: #baf5d0;
+      margin: -6px 0 12px;
+      display: none;
+    }
+    .benefit-hint.show { display: block; }
+
+    .queue-preview {
+      background: rgba(255,59,59,0.12);
+      border: 1px solid rgba(255,59,59,0.35);
+      border-radius: 8px; padding: 9px 12px;
+      font-size: 12.5px; color: #ffb3b3; margin: 10px 0 14px; line-height: 1.45;
     }
     .queue-preview b { color: #fff; }
+    .queue-preview .benefit-tag {
+      display: inline-block; background: #1f8a4c; color: #fff;
+      padding: 1px 7px; border-radius: 4px; font-weight: 800; font-size: 11px;
+      margin-left: 4px;
+    }
 
+    .nav-row { display: flex; gap: 10px; justify-content: space-between; margin-top: 10px; }
     .btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 800;
-      font-size: 15px;
-      cursor: pointer;
-      transition: 0.2s;
-      font-family: 'Inter', sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      padding: 12px 18px; border-radius: 10px; border: none;
+      font-weight: 800; font-size: 14px; cursor: pointer;
+      transition: 0.2s; font-family: 'Inter', sans-serif;
+      text-transform: uppercase; letter-spacing: 0.5px;
     }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ff3b3b, #c91c1c);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(255, 50, 50, 0.35);
-      margin-top: 6px;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 50, 50, 0.55); }
-
-    /* МОБИЛЬНАЯ КАРТОЧКА ПОДТВЕРЖДЕНИЯ (ИЗ 2-ГО РЕФЕРЕНСА) */
-    .mobile-card-wrap {
-      width: 390px;
-      background: #f1f4f9;
-      color: #102447;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
-      position: relative;
-    }
-
-    .mobile-topbar {
-      background: #f1f4f9;
-      padding: 14px 18px 6px;
-      font-size: 11px;
-      color: #5c6f8c;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .mobile-heading {
-      padding: 0 18px 12px;
-      font-size: 23px;
-      font-weight: 900;
-      color: #0e2140;
-    }
-
-    .mobile-stepper {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 0 18px 14px;
-      font-size: 10.5px;
-      color: #627696;
-      font-weight: 600;
-    }
-    .m-step-check {
-      width: 16px; height: 16px; border-radius: 50%;
-      background: #d7f2e0; color: #1c8a4c;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 10px; font-weight: 900;
-    }
-    .m-step-num {
-      width: 16px; height: 16px; border-radius: 50%;
-      background: #102447; color: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 9px; font-weight: 800;
-    }
-    .m-step-line { width: 14px; height: 1px; background: #c3cede; }
-
-    .mobile-card {
-      background: #fff;
-      border-radius: 22px 22px 0 0;
-      margin: 0 6px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(16,36,71,0.08);
-      padding-bottom: 80px;
-    }
-
-    .mc-top {
-      padding: 16px 18px 12px;
-    }
-
-    .mc-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0e2140;
-      margin-bottom: 10px;
-    }
-
-    .confirm-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #e3f6ea;
-      color: #1f7a45;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 10px;
-    }
-
-    .queue-banner {
-      background: #e5eefb;
-      padding: 14px 18px;
-      border-top: 1px solid #d3e0f4;
-      border-bottom: 1px dashed #b9cbe6;
-    }
-    .queue-banner .lbl {
-      font-size: 12px;
-      color: #556b8d;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-    .queue-banner .num {
-      font-size: 40px;
-      font-weight: 900;
-      color: #102447;
-      letter-spacing: -1px;
-      line-height: 1.05;
-    }
-
-    .info-table {
-      padding: 4px 18px 10px;
-    }
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid #eef1f6;
-      gap: 12px;
-    }
-    .info-row:last-child { border-bottom: none; }
-    .info-row .k { font-size: 13px; color: #6b7c98; }
-    .info-row .v { font-size: 13.5px; font-weight: 800; color: #102447; text-align: right; }
-
-    .toast {
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f2242;
-      color: #fff;
-      padding: 13px 22px;
-      border-radius: 14px;
-      font-size: 13.5px;
-      font-weight: 800;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
-      white-space: nowrap;
-      z-index: 10;
-    }
+    .btn-primary { background: linear-gradient(135deg, #ff3b3b, #c91c1c); color: #fff; box-shadow: 0 6px 18px rgba(255,50,50,0.35); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary { background: #1d3c6e; color: #dce9ff; border: 1px solid rgba(255,255,255,0.15); }
+    .btn-secondary:hover { background: #274e8c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     /* ============================================
-       СТИЛЬ СТАРОГО ТАЛОНА (ГОСРАССТРЕЛ)
+       ТАЛОН ГОСРАССТРЕЛ
        ============================================ */
-    .ticket-wrapper { display: flex; justify-content: center; }
-
+    .ticket-stage { display: flex; justify-content: center; }
     .poster-bg {
       background: #0e2243;
       background-image:
-        radial-gradient(circle at 20% 30%, rgba(44, 94, 166, 0.25) 0%, transparent 40%),
-        radial-gradient(circle at 80% 70%, rgba(44, 94, 166, 0.25) 0%, transparent 40%);
-      padding: 26px;
-      border-radius: 14px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
-      width: 540px;
+        radial-gradient(circle at 20% 30%, rgba(44,94,166,0.25) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(44,94,166,0.25) 0%, transparent 40%);
+      padding: 26px; border-radius: 14px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65); width: 100%; max-width: 540px;
     }
-
     .ticket {
-      width: 100%;
-      background: #f4f3ee;
-      color: #162540;
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(0,0,0,0.012) 0px,
-        rgba(0,0,0,0.012) 2px,
-        transparent 2px,
-        transparent 6px
-      );
+      width: 100%; background: #f4f3ee; color: #162540; border-radius: 8px;
+      overflow: hidden; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,0.012) 0px, rgba(0,0,0,0.012) 2px, transparent 2px, transparent 6px);
     }
-
     .ticket-header {
-      background: #102447;
-      color: #fff;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      background: #102447; color: #fff; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
       border-bottom: 2px solid #fff;
     }
     .header-left { display: flex; align-items: center; gap: 10px; }
     .emblem {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      border: 2px solid #dce6f7;
-      background: #09172e;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 50%; border: 2px solid #dce6f7;
+      background: #09172e; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .emblem svg { width: 36px; height: 36px; }
-    .brand-title { font-size: 21px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.1; color: #fff; }
+    .brand-title { font-size: 21px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.1; }
     .brand-sub { font-size: 10.5px; color: #a9c1e6; margin-top: 2px; }
     .header-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
     .partner-label { font-size: 8.5px; color: #8faad6; text-transform: uppercase; letter-spacing: 0.5px; }
-    .wayment-logo { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-    .wayment-icon {
-      background: #fff; color: #102447; font-weight: 900; font-size: 13px;
-      width: 20px; height: 20px; border-radius: 4px;
+    .partner-logo { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .partner-icon {
+      background: #fff; color: #102447; font-weight: 900; font-size: 11px;
+      width: 22px; height: 20px; border-radius: 4px;
       display: flex; align-items: center; justify-content: center;
     }
-    .wayment-text { font-size: 13px; font-weight: 800; line-height: 1; color: #fff; }
-    .wayment-url { font-size: 8px; color: #a9c1e6; margin-top: 2px; }
+    .partner-text { font-size: 13px; font-weight: 800; line-height: 1; }
+    .partner-url { font-size: 8px; color: #a9c1e6; margin-top: 2px; }
 
     .ticket-bar {
-      background: #091324; color: #e4ebf7;
-      font-size: 9px; font-weight: 700; text-align: center;
-      padding: 4px 10px;
+      background: #091324; color: #e4ebf7; font-size: 9px;
+      font-weight: 700; text-align: center; padding: 4px 10px;
     }
-
     .ticket-body { padding: 14px 18px 12px; position: relative; }
     .sub-labels {
-      display: flex; justify-content: space-between;
-      font-size: 10px; font-weight: 600; color: #6c778b;
-      letter-spacing: 0.4px; margin-bottom: 2px;
+      display: flex; justify-content: space-between; font-size: 10px;
+      font-weight: 600; color: #6c778b; letter-spacing: 0.4px; margin-bottom: 2px;
     }
     .number-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
     .ticket-code { font-size: 44px; font-weight: 900; color: #142645; letter-spacing: -1px; line-height: 1; }
     .ticket-window { font-size: 44px; font-weight: 900; color: #d9232e; line-height: 1; }
     .lucky-star { font-size: 11px; font-weight: 800; color: #c7951c; letter-spacing: 0.4px; margin-bottom: 10px; }
     .dashed-line { border-top: 1.5px dashed #c2c6ce; margin: 8px 0 12px; }
-
     .applicant-block { display: flex; gap: 14px; margin-bottom: 12px; align-items: flex-start; }
     .avatar-box { width: 126px; height: 142px; position: relative; flex-shrink: 0; background: #fff; padding: 2px; }
     .corner { position: absolute; width: 12px; height: 12px; border-color: #142645; border-style: solid; z-index: 3; }
@@ -376,42 +173,31 @@
     .corner.br { bottom: 0; right: 0; border-width: 0 2.5px 2.5px 0; }
     .avatar-img { width: 100%; height: 100%; object-fit: cover; background: #e2e5ea; display: block; }
     .stamp {
-      position: absolute; bottom: 10px; left: 50%;
-      transform: translateX(-50%) rotate(-8deg);
-      background: rgba(255,255,255,0.85);
-      border: 2.5px solid #d9232e; color: #d9232e;
-      padding: 3px 8px; border-radius: 4px; text-align: center;
-      font-weight: 900; font-size: 14px; line-height: 1;
-      box-shadow: 0 0 0 1px rgba(217,35,46,0.2);
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%) rotate(-8deg);
+      background: rgba(255,255,255,0.85); border: 2.5px solid #d9232e; color: #d9232e;
+      padding: 3px 8px; border-radius: 4px; text-align: center; font-weight: 900;
+      font-size: 14px; line-height: 1; box-shadow: 0 0 0 1px rgba(217,35,46,0.2);
       width: 92%; letter-spacing: 0.5px;
     }
     .stamp small { display: block; font-size: 8.5px; font-weight: 800; margin-top: 2px; }
-
     .applicant-info { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
     .info-item .label { font-size: 9.5px; font-weight: 700; color: #7c879b; letter-spacing: 0.4px; text-transform: uppercase; }
     .info-item .value { font-size: 12.5px; font-weight: 800; color: #162540; line-height: 1.2; }
-
     .notch {
-      position: absolute; width: 22px; height: 22px;
-      background: #0e2243; border-radius: 50%;
-      top: 50%; transform: translateY(-50%);
-      z-index: 5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+      position: absolute; width: 22px; height: 22px; background: #0e2243; border-radius: 50%;
+      top: 50%; transform: translateY(-50%); z-index: 5; box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
     }
     .notch.left { left: -11px; }
     .notch.right { right: -11px; }
-
     .waiting-row { display: flex; justify-content: space-between; padding: 4px 0 6px; }
     .waiting-col .label { font-size: 10px; font-weight: 600; color: #6c778b; text-transform: uppercase; }
     .waiting-col .val { font-size: 22px; font-weight: 900; color: #142645; line-height: 1.15; }
-
     .moderator-quote { font-size: 12.5px; font-weight: 600; color: #2c3a52; line-height: 1.35; margin: 8px 0 14px; }
-
     .barcode-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
     .barcode-col { flex: 1; padding-right: 16px; }
     .barcode-svg { width: 100%; height: 48px; display: block; margin-bottom: 5px; }
     .check-code { font-size: 11px; font-weight: 800; color: #142645; letter-spacing: 0.3px; }
     .check-code span { font-weight: 600; }
-
     .qr-col { text-align: center; flex-shrink: 0; }
     .qr-box {
       width: 66px; height: 66px; background: #fff; padding: 2px;
@@ -419,40 +205,56 @@
       display: flex; align-items: center; justify-content: center;
     }
     .qr-caption { font-size: 8px; color: #7c879b; font-weight: 600; }
-
     .ticket-footer {
       border-top: 1px solid #d8dce3; padding-top: 8px;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      font-size: 9px;
+      display: flex; justify-content: space-between; align-items: flex-end; font-size: 9px;
     }
     .footer-url { font-weight: 800; color: #142645; font-size: 10.5px; }
     .footer-disclaimer { text-align: right; color: #7c879b; font-size: 8.5px; line-height: 1.25; }
 
-    @media (max-width: 1250px) {
-      .app-container { flex-direction: column; align-items: center; }
+    /* Строка льготы на талоне */
+    .benefit-row {
+      background: #e3f6ea;
+      border: 1px solid #a8dfb8;
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .benefit-row.show { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .benefit-row .b-label {
+      font-size: 9.5px; font-weight: 800; color: #1f7a45; text-transform: uppercase;
+    }
+    .benefit-row .b-value {
+      font-size: 11.5px; font-weight: 900; color: #145d32; text-align: right;
+    }
+    .benefit-badge {
+      display: inline-block;
+      background: #1f8a4c; color: #fff;
+      font-size: 9px; font-weight: 900;
+      padding: 2px 6px; border-radius: 4px;
+      margin-left: 4px;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
+  <div class="app">
+    <div class="stepper">
+      <div class="step active" id="st-1"><span class="step-num" id="sn-1">1</span> Регистрация</div>
+      <span class="sep">—</span>
+      <div class="step" id="st-2"><span class="step-num" id="sn-2">2</span> Выбор очереди</div>
+      <span class="sep">—</span>
+      <div class="step" id="st-3"><span class="step-num" id="sn-3">3</span> Талон</div>
+    </div>
 
-  <div class="app-container">
-    <!-- ЛЕВАЯ ПАНЕЛЬ: ФОРМА -->
-    <div class="controls">
-      <h2>Оформление талона</h2>
-
-      <div class="stepper">
-        <span class="step-dot done">✓</span> Регистрация
-        <span class="step-sep">—</span>
-        <span class="step-dot done">✓</span> Выбор очереди
-        <span class="step-sep">—</span>
-        <span class="step-dot active">3</span> Талон
-      </div>
-
+    <!-- ШАГ 1 -->
+    <div class="panel active" id="panel-1">
+      <h2>Шаг 1. Регистрация</h2>
       <div class="field">
         <label>Имя заявителя</label>
         <input type="text" id="inp-name" value="Владимир Путин" placeholder="Введите имя...">
       </div>
-
       <div class="field">
         <label>Услуга</label>
         <select id="inp-service">
@@ -460,17 +262,15 @@
           <option>Какая-то бурмалда</option>
           <option>Проверка хлопушки</option>
           <option>Справка о надежде</option>
-          <option>Оплата подписки Wayment</option>
+          <option>Оплата подписки ГОССОСУ</option>
           <option>Жалоба на окно №2</option>
         </select>
       </div>
-
       <div class="field">
-        <label>Город (поиск + список)</label>
+        <label>Город (все города РФ, с поиском)</label>
         <input type="text" id="city-search" placeholder="Поиск города..." style="margin-bottom:6px;">
         <select id="inp-city"></select>
       </div>
-
       <div class="field">
         <label>Регион</label>
         <select id="inp-region">
@@ -486,7 +286,6 @@
           <option>Пермский край</option>
         </select>
       </div>
-
       <div class="field">
         <label>Район</label>
         <select id="inp-district">
@@ -497,7 +296,6 @@
           <option>Восточный район обслуживания</option>
         </select>
       </div>
-
       <div class="field">
         <label>Центр записи</label>
         <select id="inp-center">
@@ -508,7 +306,39 @@
           <option>Центр записи №12</option>
         </select>
       </div>
+      <div class="field">
+        <label>Льгота в очереди</label>
+        <select id="inp-benefit">
+          <option value="none">Без льготы</option>
+          <option value="orphan">Сирота / оставшийся без попечения родителей</option>
+          <option value="disabled1">Инвалид I группы</option>
+          <option value="disabled2">Инвалид II группы</option>
+          <option value="disabled3">Инвалид III группы</option>
+          <option value="child_disabled">Ребёнок-инвалид</option>
+          <option value="svo_child">Ребёнок участника СВО</option>
+          <option value="svo_veteran">Ветеран / участник СВО</option>
+          <option value="veteran">Ветеран боевых действий</option>
+          <option value="large_family">Многодетная семья</option>
+          <option value="pensioner">Пенсионер</option>
+          <option value="chernobyl">Чернобылец / пострадавший от радиации</option>
+          <option value="donor">Почётный донор</option>
+          <option value="other">Иная льготная категория</option>
+        </select>
+        <div class="benefit-hint" id="benefit-hint"></div>
+      </div>
+      <div class="field">
+        <label>Фото / Аватар</label>
+        <input type="file" id="inp-avatar" accept="image/*">
+      </div>
+      <div class="nav-row">
+        <span></span>
+        <button class="btn btn-primary" id="to-step-2">Далее →</button>
+      </div>
+    </div>
 
+    <!-- ШАГ 2 -->
+    <div class="panel" id="panel-2">
+      <h2>Шаг 2. Выбор очереди</h2>
       <div class="row">
         <div class="field">
           <label>Дата приёма</label>
@@ -519,21 +349,19 @@
           <input type="time" id="inp-time" value="15:30">
         </div>
       </div>
-
       <div class="field">
-        <label>Категория (для старого талона)</label>
+        <label>Категория</label>
         <select id="inp-category">
           <option>Фанат Шамана</option>
           <option>Жертва ЕГЭ</option>
           <option>Очередник со стажем</option>
           <option>Свидетель бурмалды</option>
           <option>Оператор хлопушки</option>
-          <option>Специалист по Wayment</option>
+          <option>Специалист по ГОССОСУ</option>
         </select>
       </div>
-
       <div class="field">
-        <label>Окошко / окно</label>
+        <label>Окно</label>
         <select id="inp-window">
           <option value="1">1</option>
           <option value="2">2 (на обеде)</option>
@@ -547,193 +375,115 @@
         </select>
       </div>
 
-      <div class="field">
-        <label>Фото / Аватар</label>
-        <input type="file" id="inp-avatar" accept="image/*">
-      </div>
+      <div class="queue-preview" id="queue-info">Расчёт очереди: <b>...</b></div>
 
-      <div class="queue-preview" id="queue-info">
-        Расчёт очереди: <b>...</b>
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="back-to-1">← Назад</button>
+        <button class="btn btn-primary" id="to-step-3">Получить талон →</button>
       </div>
-
-      <button class="btn btn-primary" id="btn-download">Скачать талон (PNG)</button>
     </div>
 
-    <!-- ЦЕНТР: МОБИЛЬНАЯ КАРТОЧКА ИЗ 2-ГО РЕФЕРЕНСА -->
-    <div class="mobile-card-wrap">
-      <div class="mobile-topbar">Главная &nbsp;›&nbsp; Документы</div>
-      <div class="mobile-heading">Ваш талон готов</div>
+    <!-- ШАГ 3 -->
+    <div class="panel" id="panel-3">
+      <h2>Шаг 3. Ваш талон готов</h2>
+      <div class="ticket-stage">
+        <div class="poster-bg" id="capture-area">
+          <div class="ticket">
+            <div class="ticket-header">
+              <div class="header-left">
+                <div class="emblem">
+                  <svg viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="46" stroke="#dce6f7" stroke-width="4"/>
+                    <circle cx="50" cy="50" r="38" stroke="#5c7eb3" stroke-width="2" stroke-dasharray="4 3"/>
+                    <path d="M28 68 H72 V75 H28 Z" fill="#dce6f7"/>
+                    <rect x="34" y="58" width="6" height="10" fill="#dce6f7"/>
+                    <rect x="43" y="58" width="6" height="10" fill="#dce6f7"/>
+                    <rect x="52" y="58" width="6" height="10" fill="#dce6f7"/>
+                    <rect x="61" y="58" width="6" height="10" fill="#dce6f7"/>
+                    <path d="M32 42 C32 25, 68 25, 68 42 Z" fill="#102447" stroke="#dce6f7" stroke-width="3"/>
+                    <circle cx="50" cy="44" r="8" fill="#d9232e"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="brand-title">ГОСРАССТРЕЛ</div>
+                  <div class="brand-sub">Единый портал очередей · запись на 1 января 2027</div>
+                </div>
+              </div>
+              <div class="header-right">
+                <div class="partner-label">ПАРТНЁР ОЧЕРЕДИ</div>
+                <div class="partner-logo">
+                  <div class="partner-icon">Г</div>
+                  <div class="partner-text">ГОССОСУ</div>
+                </div>
+                <div class="partner-url">gossosu.net</div>
+              </div>
+            </div>
+            <div class="ticket-bar">Окно № 2 на обеде, а подписки оплачиваются без очереди · ГОССОСУ</div>
+            <div class="ticket-body">
+              <div class="sub-labels"><span>ЭЛЕКТРОННЫЙ ТАЛОН</span><span>ОКНО</span></div>
+              <div class="number-row">
+                <div class="ticket-code" id="out-code">С-0027</div>
+                <div class="ticket-window" id="out-window">24</div>
+              </div>
+              <div class="lucky-star" id="out-lucky">★ СЧАСТЛИВЫЙ НОМЕР</div>
+              <div class="dashed-line"></div>
+              <div class="applicant-block">
+                <div class="avatar-box">
+                  <div class="corner tl"></div><div class="corner tr"></div>
+                  <div class="corner bl"></div><div class="corner br"></div>
+                  <img id="out-avatar" class="avatar-img" alt="Аватар" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='220' viewBox='0 0 200 220'><rect width='200' height='220' fill='%23d8dce3'/><circle cx='100' cy='85' r='42' fill='%23555b66'/><path d='M40 200 C40 140, 160 140, 160 200 Z' fill='%23333'/><path d='M58 75 C55 30, 145 30, 142 75 C130 55, 120 95, 100 75 C80 95, 70 55, 58 75 Z' fill='%23596270'/><circle cx='83' cy='85' r='5' fill='%23111'/><circle cx='117' cy='85' r='5' fill='%23111'/><path d='M90 105 Q100 102 110 105' stroke='%23111' stroke-width='3' fill='none'/></svg>">
+                  <div class="stamp" id="out-stamp">ЗАПИСАН<small>В ОЧЕРЕДЬ</small></div>
+                </div>
+                <div class="applicant-info">
+                  <div class="info-item"><div class="label">ЗАЯВИТЕЛЬ</div><div class="value" id="out-name">Владимир Путин, Новосибирск</div></div>
+                  <div class="info-item"><div class="label">КАТЕГОРИЯ</div><div class="value" id="out-category">Фанат Шамана</div></div>
+                  <div class="info-item"><div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div><div class="value" id="out-reason">Запись на расстрел</div></div>
+                  <div class="info-item"><div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div><div class="value" id="out-date">1 января 2027, 15:30 МСК</div></div>
+                </div>
+              </div>
 
-      <div class="mobile-stepper">
-        <span class="m-step-check">✓</span> Регистрация
-        <span class="m-step-line"></span>
-        <span class="m-step-check">✓</span> Выбор очереди
-        <span class="m-step-line"></span>
-        <span class="m-step-num">3</span> Талон
+              <div class="benefit-row" id="out-benefit-row">
+                <div class="b-label">ЛЬГОТА / ПРИОРИТЕТ</div>
+                <div class="b-value" id="out-benefit">—</div>
+              </div>
+
+              <div class="dashed-line"></div>
+              <div class="waiting-row">
+                <div class="waiting-col"><div class="label">ПЕРЕД ВАМИ</div><div class="val" id="out-ahead">2 027 чел.</div></div>
+                <div class="waiting-col"><div class="label">ОЖИДАНИЕ</div><div class="val" id="out-wait">24 часа</div></div>
+              </div>
+              <div class="moderator-quote" id="out-quote">«Талон проверен модераторами. Запрещённого не найдено, кроме надежды.»</div>
+              <div class="barcode-row">
+                <div class="barcode-col">
+                  <svg class="barcode-svg" id="out-barcode" preserveAspectRatio="none"></svg>
+                  <div class="check-code">КОД ПРОВЕРКИ &nbsp; <span id="out-check">38N2-5K8C</span></div>
+                </div>
+                <div class="qr-col">
+                  <div class="qr-box" id="out-qr"></div>
+                  <div class="qr-caption">Сканируйте, чтобы занять</div>
+                </div>
+              </div>
+              <div class="ticket-footer">
+                <div class="footer-url">gosrasstrel-queue.web.app</div>
+                <div class="footer-disclaimer">Сатирический проект. Не госуслуга.<br>* Процедура проводится хлопушкой.</div>
+              </div>
+              <div class="notch left"></div>
+              <div class="notch right"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="mobile-card">
-        <div class="mc-top">
-          <div class="mc-title">Талон на приём</div>
-          <div class="confirm-badge">✓ Запись подтверждена</div>
-        </div>
-
-        <div class="queue-banner">
-          <div class="lbl">Номер очереди</div>
-          <div class="num" id="out-queue-num">001-027</div>
-        </div>
-
-        <div class="info-table">
-          <div class="info-row"><span class="k">Заявитель</span><span class="v" id="out-name">Владимир Путин</span></div>
-          <div class="info-row"><span class="k">Услуга</span><span class="v" id="out-service">Запись на расстрел</span></div>
-          <div class="info-row"><span class="k">Регион</span><span class="v" id="out-region">Новосибирская область</span></div>
-          <div class="info-row"><span class="k">Город</span><span class="v" id="out-city">Новосибирск</span></div>
-          <div class="info-row"><span class="k">Район</span><span class="v" id="out-district">Южный район обслуживания</span></div>
-          <div class="info-row"><span class="k">Центр</span><span class="v" id="out-center">Центр записи №2</span></div>
-          <div class="info-row"><span class="k">Дата</span><span class="v" id="out-date-short">1 января 2027 г.</span></div>
-          <div class="info-row"><span class="k">Время</span><span class="v" id="out-time">15:30</span></div>
-          <div class="info-row"><span class="k">Окошко</span><span class="v" id="out-window-mobile">24</span></div>
-        </div>
-      </div>
-
-      <div class="toast" id="toast">Запись подтверждена!</div>
-    </div>
-
-    <!-- ПРАВАЯ ЧАСТЬ: СТАРЫЙ ТАЛОН ГОСРАССТРЕЛ -->
-    <div class="ticket-wrapper">
-      <div class="poster-bg" id="capture-area">
-        <div class="ticket">
-          <div class="ticket-header">
-            <div class="header-left">
-              <div class="emblem">
-                <svg viewBox="0 0 100 100" fill="none">
-                  <circle cx="50" cy="50" r="46" stroke="#dce6f7" stroke-width="4"/>
-                  <circle cx="50" cy="50" r="38" stroke="#5c7eb3" stroke-width="2" stroke-dasharray="4 3"/>
-                  <path d="M28 68 H72 V75 H28 Z" fill="#dce6f7"/>
-                  <rect x="34" y="58" width="6" height="10" fill="#dce6f7"/>
-                  <rect x="43" y="58" width="6" height="10" fill="#dce6f7"/>
-                  <rect x="52" y="58" width="6" height="10" fill="#dce6f7"/>
-                  <rect x="61" y="58" width="6" height="10" fill="#dce6f7"/>
-                  <path d="M32 42 C32 25, 68 25, 68 42 Z" fill="#102447" stroke="#dce6f7" stroke-width="3"/>
-                  <circle cx="50" cy="44" r="8" fill="#d9232e"/>
-                </svg>
-              </div>
-              <div>
-                <div class="brand-title">ГОСРАССТРЕЛ</div>
-                <div class="brand-sub">Единый портал очередей · запись на 1 января 2027</div>
-              </div>
-            </div>
-
-            <div class="header-right">
-              <div class="partner-label">ПАРТНЁР ОЧЕРЕДИ</div>
-              <div class="wayment-logo">
-                <div class="wayment-icon">W</div>
-                <div class="wayment-text">Wayment</div>
-              </div>
-              <div class="wayment-url">wayment.net</div>
-            </div>
-          </div>
-
-          <div class="ticket-bar">
-            Окно № 2 на обеде, а подписки оплачиваются без очереди · Wayment
-          </div>
-
-          <div class="ticket-body">
-            <div class="sub-labels">
-              <span>ЭЛЕКТРОННЫЙ ТАЛОН</span>
-              <span>ОКНО</span>
-            </div>
-
-            <div class="number-row">
-              <div class="ticket-code" id="out-code">С-0027</div>
-              <div class="ticket-window" id="out-window">24</div>
-            </div>
-
-            <div class="lucky-star" id="out-lucky">★ СЧАСТЛИВЫЙ НОМЕР</div>
-
-            <div class="dashed-line"></div>
-
-            <div class="applicant-block">
-              <div class="avatar-box">
-                <div class="corner tl"></div>
-                <div class="corner tr"></div>
-                <div class="corner bl"></div>
-                <div class="corner br"></div>
-                <img id="out-avatar" class="avatar-img" alt="Аватар" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='220' viewBox='0 0 200 220'><rect width='200' height='220' fill='%23d8dce3'/><circle cx='100' cy='85' r='42' fill='%23555b66'/><path d='M40 200 C40 140, 160 140, 160 200 Z' fill='%23333'/><path d='M58 75 C55 30, 145 30, 142 75 C130 55, 120 95, 100 75 C80 95, 70 55, 58 75 Z' fill='%23596270'/><circle cx='83' cy='85' r='5' fill='%23111'/><circle cx='117' cy='85' r='5' fill='%23111'/><path d='M90 105 Q100 102 110 105' stroke='%23111' stroke-width='3' fill='none'/></svg>">
-                <div class="stamp" id="out-stamp">
-                  ЗАПИСАН
-                  <small>В ОЧЕРЕДЬ</small>
-                </div>
-              </div>
-
-              <div class="applicant-info">
-                <div class="info-item">
-                  <div class="label">ЗАЯВИТЕЛЬ</div>
-                  <div class="value" id="out-name-old">Владимир Путин, Новосибирск</div>
-                </div>
-                <div class="info-item">
-                  <div class="label">КАТЕГОРИЯ</div>
-                  <div class="value" id="out-category">Фанат Шамана</div>
-                </div>
-                <div class="info-item">
-                  <div class="label">ПРИЧИНА ОБРАЩЕНИЯ</div>
-                  <div class="value" id="out-reason">Запись на расстрел</div>
-                </div>
-                <div class="info-item">
-                  <div class="label">ДАТА И ВРЕМЯ ПРИЁМА</div>
-                  <div class="value" id="out-date">1 января 2027, 15:30 МСК</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="dashed-line"></div>
-
-            <div class="waiting-row">
-              <div class="waiting-col">
-                <div class="label">ПЕРЕД ВАМИ</div>
-                <div class="val" id="out-ahead">2 027 чел.</div>
-              </div>
-              <div class="waiting-col">
-                <div class="label">ОЖИДАНИЕ</div>
-                <div class="val" id="out-wait">24 часа</div>
-              </div>
-            </div>
-
-            <div class="moderator-quote" id="out-quote">
-              «Талон проверен модераторами. Запрещённого не найдено, кроме надежды.»
-            </div>
-
-            <div class="barcode-row">
-              <div class="barcode-col">
-                <svg class="barcode-svg" id="out-barcode" preserveAspectRatio="none"></svg>
-                <div class="check-code">КОД ПРОВЕРКИ &nbsp; <span id="out-check">38N2-5K8C</span></div>
-              </div>
-
-              <div class="qr-col">
-                <div class="qr-box" id="out-qr"></div>
-                <div class="qr-caption">Сканируйте, чтобы занять</div>
-              </div>
-            </div>
-
-            <div class="ticket-footer">
-              <div class="footer-url">gosrasstrel-queue.web.app</div>
-              <div class="footer-disclaimer">
-                Сатирический проект. Не госуслуга.<br>
-                * Процедура проводится хлопушкой.
-              </div>
-            </div>
-
-            <div class="notch left"></div>
-            <div class="notch right"></div>
-          </div>
-        </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="back-to-2">← Назад</button>
+        <button class="btn btn-primary" id="btn-download">Скачать талон (PNG)</button>
       </div>
     </div>
   </div>
 
   <script>
     // ======================================================
-    // 1. ГОРОДА
+    // ГОРОДА РФ
     // ======================================================
     const CITIES = [
       "Москва","Санкт-Петербург","Новосибирск","Екатеринбург","Казань","Нижний Новгород","Челябинск","Самара","Омск","Ростов-на-Дону",
@@ -777,42 +527,28 @@
 
     const UNIQUE_CITIES = [...new Set(CITIES)].sort((a, b) => a.localeCompare(b, 'ru'));
 
-    const citySelect = document.getElementById('inp-city');
-    const citySearch = document.getElementById('city-search');
-
-    // Автоопределение региона для пары популярных городов
-    const CITY_TO_REGION = {
-      "Новосибирск": "Новосибирская область",
-      "Москва": "Москва",
-      "Санкт-Петербург": "Санкт-Петербург",
-      "Казань": "Республика Татарстан",
-      "Екатеринбург": "Свердловская область",
-      "Краснодар": "Краснодарский край",
-      "Ростов-на-Дону": "Ростовская область",
-      "Уфа": "Республика Башкортостан",
-      "Красноярск": "Красноярский край",
-      "Пермь": "Пермский край"
+    // ======================================================
+    // ЛЬГОТЫ
+    // ======================================================
+    const BENEFITS = {
+      none:            { label: 'Без льготы',                       factor: 1.0,  priority: '' },
+      orphan:          { label: 'Сирота / оставшийся без попечения родителей', factor: 0.35, priority: 'Приоритет 1-й линии' },
+      disabled1:       { label: 'Инвалид I группы',                  factor: 0.20, priority: 'Вне очереди' },
+      disabled2:       { label: 'Инвалид II группы',                 factor: 0.35, priority: 'Приоритет 1-й линии' },
+      disabled3:       { label: 'Инвалид III группы',                factor: 0.60, priority: 'Приоритет 2-й линии' },
+      child_disabled:  { label: 'Ребёнок-инвалид',                   factor: 0.15, priority: 'Вне очереди' },
+      svo_child:       { label: 'Ребёнок участника СВО',             factor: 0.20, priority: 'Вне очереди' },
+      svo_veteran:     { label: 'Ветеран / участник СВО',            factor: 0.25, priority: 'Вне очереди' },
+      veteran:         { label: 'Ветеран боевых действий',           factor: 0.30, priority: 'Приоритет 1-й линии' },
+      large_family:    { label: 'Многодетная семья',                 factor: 0.50, priority: 'Приоритет 2-й линии' },
+      pensioner:       { label: 'Пенсионер',                         factor: 0.75, priority: 'Льготное обслуживание' },
+      chernobyl:       { label: 'Чернобылец / пострадавший от радиации', factor: 0.25, priority: 'Вне очереди' },
+      donor:           { label: 'Почётный донор',                    factor: 0.55, priority: 'Приоритет 2-й линии' },
+      other:           { label: 'Иная льготная категория',           factor: 0.65, priority: 'Льготное обслуживание' }
     };
 
-    function populateCities(filter = '') {
-      const q = filter.trim().toLowerCase();
-      const list = q ? UNIQUE_CITIES.filter(c => c.toLowerCase().includes(q)) : UNIQUE_CITIES;
-      citySelect.innerHTML = '';
-      list.forEach(city => {
-        const opt = document.createElement('option');
-        opt.value = city;
-        opt.textContent = city;
-        if (city === 'Новосибирск') opt.selected = true;
-        citySelect.appendChild(opt);
-      });
-      if (!list.includes('Новосибирск') && list.length > 0) citySelect.selectedIndex = 0;
-      updateAll();
-    }
-
-    citySearch.addEventListener('input', () => populateCities(citySearch.value));
-
     // ======================================================
-    // 2. УТИЛИТЫ
+    // УТИЛИТЫ
     // ======================================================
     function hashString(str) {
       let h = 2166136261;
@@ -833,10 +569,12 @@
       "Тольятти": 11000, "Ижевск": 10500
     };
 
-    function calculateQueue(city, category, dateStr, timeStr, windowNum) {
+    function calculateQueue(city, category, dateStr, timeStr, windowNum, benefitKey) {
       const cityHash = hashString(city);
       const catHash = hashString(category);
       const winHash = hashString(String(windowNum));
+      const benefit = BENEFITS[benefitKey] || BENEFITS.none;
+
       let base = CITY_WEIGHTS[city] || (1200 + (cityHash % 15000));
 
       let dateFactor = 1;
@@ -859,9 +597,19 @@
       const catFactor = 1 + ((catHash % 35) / 100);
       const winFactor = 1 + ((winHash % 20) / 100);
 
-      const ahead = Math.max(7, Math.round(base * dateFactor * timeFactor * catFactor * winFactor));
-      const waitHours = Math.max(1, Math.round(ahead / 850 + (winHash % 6)));
-      return { ahead, waitHours };
+      let ahead = Math.round(base * dateFactor * timeFactor * catFactor * winFactor);
+      // Применяем льготу
+      ahead = Math.max(0, Math.round(ahead * benefit.factor));
+      // Для льготных категорий с очень сильной льготой оставляем минимум 0-2
+      if (benefitKey !== 'none' && benefit.factor <= 0.35) {
+        ahead = Math.min(ahead, Math.max(1, Math.round(ahead)));
+      }
+
+      const waitHours = ahead === 0
+        ? 0
+        : Math.max(1, Math.round((ahead / 850 + (winHash % 6)) * Math.max(benefit.factor, 0.15)));
+
+      return { ahead, waitHours, benefit };
     }
 
     function formatNumber(n) {
@@ -879,20 +627,7 @@
       return `${d} ${MONTHS_RU[m - 1]} ${y}, ${timeStr || '06:07'} МСК`;
     }
 
-    function formatShortDate(dateStr) {
-      if (!dateStr) return '1 января 2027 г.';
-      const [y, m, d] = dateStr.split('-').map(Number);
-      return `${d} ${MONTHS_RU[m - 1]} ${y} г.`;
-    }
-
     const $ = (id) => document.getElementById(id);
-
-    function generateQueueCode(city, district, dateStr) {
-      const seed = hashString(city + district + dateStr);
-      const first = String(1 + (seed % 999)).padStart(3, '0');
-      const second = String(1 + ((seed >> 4) % 999)).padStart(3, '0');
-      return `${first}-${second}`;
-    }
 
     function generateTicketCode(city, dateStr, timeStr) {
       const seed = hashString(city + dateStr + timeStr);
@@ -921,46 +656,49 @@
     }
 
     // ======================================================
-    // 3. ОБНОВЛЕНИЕ ВСЕХ БЛОКОВ
+    // ГОРОДА В СЕЛЕКТ
+    // ======================================================
+    const citySelect = $('inp-city');
+    const citySearch = $('city-search');
+
+    function populateCities(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const list = q ? UNIQUE_CITIES.filter(c => c.toLowerCase().includes(q)) : UNIQUE_CITIES;
+      citySelect.innerHTML = '';
+      list.forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city;
+        opt.textContent = city;
+        if (city === 'Новосибирск') opt.selected = true;
+        citySelect.appendChild(opt);
+      });
+      if (!list.includes('Новосибирск') && list.length > 0) citySelect.selectedIndex = 0;
+    }
+    citySearch.addEventListener('input', () => populateCities(citySearch.value));
+
+    // ======================================================
+    // ОБНОВЛЕНИЕ ТАЛОНА
     // ======================================================
     function updateAll() {
       const name = $('inp-name').value.trim() || 'Безымянный';
       const city = $('inp-city').value || 'Новосибирск';
-      const region = $('inp-region').value;
-      const district = $('inp-district').value;
-      const center = $('inp-center').value;
       const service = $('inp-service').value;
       const category = $('inp-category').value;
       const dateStr = $('inp-date').value;
       const timeStr = $('inp-time').value;
       const windowNum = $('inp-window').value;
+      const benefitKey = $('inp-benefit').value;
+      const benefit = BENEFITS[benefitKey] || BENEFITS.none;
 
-      // Авто-регион при выборе города
-      if (CITY_TO_REGION[city]) {
-        $('inp-region').value = CITY_TO_REGION[city];
-      }
-
-      const { ahead, waitHours } = calculateQueue(city, category, dateStr, timeStr, windowNum);
-      const queueCode = generateQueueCode(city, district, dateStr);
+      const { ahead, waitHours } = calculateQueue(city, category, dateStr, timeStr, windowNum, benefitKey);
       const code = generateTicketCode(city, dateStr, timeStr);
       const checkCode = generateCheckCode(city, code);
 
-      // --- МОБИЛЬНАЯ КАРТОЧКА ---
-      $('out-queue-num').textContent = queueCode;
-      $('out-name').textContent = name;
-      $('out-service').textContent = service;
-      $('out-region').textContent = region;
-      $('out-city').textContent = city;
-      $('out-district').textContent = district;
-      $('out-center').textContent = center;
-      $('out-date-short').textContent = formatShortDate(dateStr);
-      $('out-time').textContent = timeStr || '15:30';
-      $('out-window-mobile').textContent = windowNum;
-
-      // --- СТАРЫЙ ТАЛОН ---
+      // Номер и окно
       $('out-code').textContent = code;
       $('out-window').textContent = windowNum;
 
+      // Счастливый номер
       const digits = code.replace(/\D/g, '');
       const sum = digits.split('').reduce((a, b) => a + Number(b), 0);
       const luckyEl = $('out-lucky');
@@ -971,20 +709,47 @@
         luckyEl.style.visibility = 'hidden';
       }
 
-      $('out-name-old').textContent = `${name}, ${city}`;
+      // Инфо
+      $('out-name').textContent = `${name}, ${city}`;
       $('out-category').textContent = category;
       $('out-reason').textContent = service;
       $('out-date').textContent = formatRussianDate(dateStr, timeStr);
       $('out-ahead').textContent = `${formatNumber(ahead)} чел.`;
-      $('out-wait').textContent = `${waitHours} ${pluralHours(waitHours)}`;
+      $('out-wait').textContent = waitHours === 0 ? 'без ожидания' : `${waitHours} ${pluralHours(waitHours)}`;
+
+      // Льгота на талоне
+      const benefitRow = $('out-benefit-row');
+      if (benefitKey !== 'none') {
+        benefitRow.classList.add('show');
+        $('out-benefit').innerHTML = `${benefit.label} <span class="benefit-badge">${benefit.priority}</span>`;
+      } else {
+        benefitRow.classList.remove('show');
+      }
+
+      // Подсказка под селектом льготы
+      const hint = $('benefit-hint');
+      if (benefitKey !== 'none') {
+        const savedPct = Math.round((1 - benefit.factor) * 100);
+        hint.textContent = `${benefit.label}: очередь сокращается на ${savedPct}% · ${benefit.priority}`;
+        hint.classList.add('show');
+      } else {
+        hint.classList.remove('show');
+      }
+
+      // Превью расчёта на шаге 2
+      const qInfo = $('queue-info');
+      if (benefitKey !== 'none') {
+        qInfo.innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b> <span class="benefit-tag">${benefit.priority}</span>`;
+      } else {
+        qInfo.innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b>`;
+      }
+
       $('out-check').textContent = checkCode;
-
-      $('queue-info').innerHTML = `Город: <b>${city}</b> · Перед вами: <b>${formatNumber(ahead)} чел.</b> · Ожидание: <b>${waitHours} ч.</b>`;
-
       generateBarcode(code + checkCode);
       generateQR(code + checkCode);
     }
 
+    // Штрихкод и QR
     function generateBarcode(seedStr) {
       const svg = $('out-barcode');
       let seed = hashString(seedStr) || 12345;
@@ -1035,6 +800,7 @@
       qrBox.innerHTML = `<svg viewBox="0 0 ${size} ${size}" width="100%" height="100%" shape-rendering="crispEdges">${cells}</svg>`;
     }
 
+    // Аватар
     $('inp-avatar').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1043,12 +809,33 @@
       reader.readAsDataURL(file);
     });
 
-    ['inp-name','inp-city','inp-region','inp-district','inp-center','inp-service','inp-category','inp-date','inp-time','inp-window'].forEach(id => {
+    // Слушатели полей
+    ['inp-name','inp-city','inp-service','inp-category','inp-date','inp-time','inp-window','inp-benefit'].forEach(id => {
       $(id).addEventListener('input', updateAll);
       $(id).addEventListener('change', updateAll);
     });
 
-    // Скачивание PNG (с возможностью выбрать, что скачать — сейчас скачивается старый талон)
+    // ======================================================
+    // ПЕРЕХОДЫ ПО ШАГАМ
+    // ======================================================
+    function setStep(n) {
+      [1,2,3].forEach(i => {
+        $('panel-' + i).classList.toggle('active', i === n);
+        const st = $('st-' + i);
+        st.classList.remove('active', 'done');
+        if (i < n) st.classList.add('done');
+        else if (i === n) st.classList.add('active');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (n === 3) updateAll();
+    }
+
+    $('to-step-2').addEventListener('click', () => setStep(2));
+    $('back-to-1').addEventListener('click', () => setStep(1));
+    $('to-step-3').addEventListener('click', () => { updateAll(); setStep(3); });
+    $('back-to-2').addEventListener('click', () => setStep(2));
+
+    // Скачивание
     $('btn-download').addEventListener('click', async () => {
       const btn = $('btn-download');
       const area = $('capture-area');
@@ -1068,18 +855,9 @@
       }
     });
 
-    // Всплывашка
-    function showToast() {
-      const t = $('toast');
-      t.style.opacity = '1';
-      t.style.transform = 'translateX(-50%) translateY(0)';
-      setTimeout(() => {
-        t.style.opacity = '0.85';
-      }, 1800);
-    }
-
+    // Инициализация
     populateCities();
-    showToast();
+    updateAll();
   </script>
 </body>
 </html>
